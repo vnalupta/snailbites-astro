@@ -1,0 +1,20 @@
+# Weekly PRs to keep dependencies current. CI runs on every one, so an
+# upgrade that breaks the build (or, once added, changes how the site looks)
+# is caught before it merges.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+      lint-and-format:
+        patterns: ["eslint*", "@eslint/*", "typescript-eslint", "prettier*", "globals"]
+      vanilla-extract:
+        patterns: ["@vanilla-extract/*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
