@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import BlogBody from "@/components/BlogBody.astro";
+import { getSortedPosts } from "@/utils/posts";
+
+// One page per post, built ahead of time. Any other /blog/... URL is a 404.
+export const getStaticPaths = (async () => {
+  const posts = await getSortedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+---
+
+<BlogLayout
+  title={`${post.data.title} - Snailbites - the digital home of Vincent Nalupta`}
+  description={post.data.description}
+>
+  <BlogBody post={post} />
+</BlogLayout>

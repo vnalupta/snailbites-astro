@@ -1,0 +1,24 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Navigation from "@/components/Navigation.astro";
+import Jumbotron from "@/components/Jumbotron.astro";
+import Mountains from "@/components/Mountains.astro";
+import Bio from "@/components/Bio.astro";
+import Work from "@/components/Work.astro";
+import Gradient from "@/components/Gradient.astro";
+import Footer from "@/components/Footer.astro";
+---
+
+<BaseLayout>
+  <header>
+    <Navigation />
+    <Jumbotron />
+    <Mountains />
+  </header>
+  <main role="main">
+    <Bio />
+    <Work />
+    <Gradient />
+    <Footer />
+  </main>
+</BaseLayout>

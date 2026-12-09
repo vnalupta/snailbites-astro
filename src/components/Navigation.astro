@@ -1,0 +1,66 @@
+---
+import styles from "./navigation.module.scss";
+---
+
+<nav class={styles.container} style="z-index: 20" data-nav>
+  <div class={styles.navButton} aria-label="navigation" data-nav-toggle>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  <div class={styles.backdrop} style="transform: translate3d(-100vw, 0, 0)" data-nav-backdrop></div>
+
+  <ul class={styles.list} data-nav-list>
+    <li class="h1">
+      <a href="/" data-nav-link>
+        Home
+      </a>
+    </li>
+    <li class="h1">
+      <a href="/#work" data-nav-link data-nav-work>
+        Work
+      </a>
+    </li>
+    <li class="h1">
+      <a href="/blog" data-nav-link>
+        Blog
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<script>
+  import styles from "./navigation.module.scss";
+
+  const nav = document.querySelector<HTMLElement>("[data-nav]");
+  const toggle = nav?.querySelector<HTMLElement>("[data-nav-toggle]");
+  const backdrop = nav?.querySelector<HTMLElement>("[data-nav-backdrop]");
+  const list = nav?.querySelector<HTMLElement>("[data-nav-list]");
+
+  let open = false;
+  const setOpen = (next: boolean) => {
+    open = next;
+    if (!nav || !toggle || !backdrop || !list) return;
+    nav.style.zIndex = open ? "1000" : "20";
+    toggle.classList.toggle(styles.open, open);
+    list.classList.toggle(styles.open, open);
+    backdrop.style.transform = open ? "translate3d(0, 0, 0)" : "translate3d(-100vw, 0, 0)";
+  };
+
+  toggle?.addEventListener("click", () => setOpen(!open));
+
+  nav?.querySelectorAll<HTMLAnchorElement>("[data-nav-link]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      setOpen(!open);
+
+      // "Work" on the home page: close the menu, then glide to the section.
+      // From any other page the link simply loads /#work.
+      if (link.hasAttribute("data-nav-work") && location.pathname === "/") {
+        event.preventDefault();
+        setTimeout(() => {
+          document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 350);
+      }
+    });
+  });
+</script>

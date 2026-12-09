@@ -1,0 +1,37 @@
+---
+import * as styles from "@/components/jumbotron.css";
+---
+
+<div class={styles.wrapper} data-jumbotron>
+  <div class={styles.titleWrapper} style="opacity: 0" data-jumbotron-title>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class={styles.crown}
+      style="transform: scale(0.5) rotate(5deg) translate(-16px, -8px)"
+      data-jumbotron-crown
+    >
+      <path
+        d="M0 10.165L4.607 43h64.648L74 10.165 55.971 26.582 37 0 18.112 27.748z"
+        fill="#D6E307"
+        fill-rule="evenodd"
+      ></path>
+    </svg>
+    <h1 class={styles.heading}>SNAILBITES</h1>
+  </div>
+</div>
+
+<script>
+  import { onFirstView } from "@/scripts/onFirstView";
+
+  const wrapper = document.querySelector("[data-jumbotron]");
+  const title = document.querySelector<HTMLElement>("[data-jumbotron-title]");
+  const crown = document.querySelector<SVGElement>("[data-jumbotron-crown]");
+
+  onFirstView(wrapper, () => {
+    if (title) {
+      title.style.opacity = "1";
+      title.style.transform = "translate(0, 10vh)";
+    }
+    if (crown) crown.style.transform = "scale(0.5) rotate(32deg)";
+  });
+</script>

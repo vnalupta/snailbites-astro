@@ -1,0 +1,35 @@
+---
+/**
+ * Layout for static pages written in Markdown. Add a page by creating
+ * src/pages/<name>.md with this front matter:
+ *
+ *   ---
+ *   layout: "@/layouts/PageLayout.astro"
+ *   title: About
+ *   description: One sentence for search engines and link previews.
+ *   ---
+ *
+ * It's served at /<name> with the site's navigation, mountains and footer.
+ */
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import * as styles from "@/components/page.css";
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description?: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<BlogLayout
+  title={`${frontmatter.title} - Snailbites - the digital home of Vincent Nalupta`}
+  description={frontmatter.description}
+>
+  <article class={styles.page}>
+    <h1>{frontmatter.title}</h1>
+    <slot />
+  </article>
+</BlogLayout>

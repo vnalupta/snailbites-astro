@@ -1,0 +1,37 @@
+---
+import * as styles from "@/components/footer.css";
+import Social from "@/components/Social.astro";
+import BlogFeed from "@/components/BlogFeed.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer class={styles.container}>
+  <div class={styles.footerWrapper}>
+    <section class={styles.footerBody}>
+      <BlogFeed showHeading={false} />
+      <p class="small">
+        This site was made with{" "}
+        <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">
+          Astro
+        </a>
+        ,{" "}
+        <a href="https://www.sketch.com/" target="_blank" rel="noopener noreferrer">
+          Sketch
+        </a>{" "}
+        and ❤️
+      </p>
+      <p class="small" style="transform: translateY(-1em)">
+        snailbit.es &bull; © <span data-year>{year}</span> all rights reserved
+      </p>
+    </section>
+    <Social />
+  </div>
+</footer>
+
+<script>
+  // The page is built ahead of time, so keep the year current between deploys.
+  document.querySelectorAll("[data-year]").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>
