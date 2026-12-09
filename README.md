@@ -1,6 +1,6 @@
 # snailbites-astro
 
-The Astro home for [snailbit.es](https://snailbit.es), the digital home of Vincent Nalupta. It replaces the Next.js site in [snailbites-nextjs-v2](https://github.com/vnalupta/snailbites-nextjs-v2) and is built to look exactly the same.
+The Astro home for [snailbit.es](https://snailbit.es), the digital home of Vincent Nalupta. It replaces the Next.js site in [snailbites-nextjs-v2](https://github.com/vnalupta/snailbites-nextjs-v2) and is built to look exactly the same; a visual test checks that on every PR.
 
 ## Stack
 
@@ -8,9 +8,12 @@ The Astro home for [snailbit.es](https://snailbit.es), the digital home of Vince
 | --------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Framework       | [Astro](https://astro.build) 7, fully static output                                                                 |
 | Styles          | [Vanilla Extract](https://vanilla-extract.style) (`.css.ts`) and Sass, carried over unchanged from the Next.js site |
+| Content         | Markdown/MDX blog posts in a typed content collection; Markdown pages                                               |
 | Font            | Poppins via [Fontsource](https://fontsource.org/fonts/poppins), served from the site itself                         |
+| Images          | Astro's `<Image />`: resized and converted to WebP at build time                                                    |
 | Types           | TypeScript (strict), checked with `astro check`                                                                     |
 | Lint and format | ESLint 10 with the Astro and accessibility plugins, Prettier with the Astro plugin                                  |
+| Visual tests    | Playwright, comparing every page against the live site at phone, tablet and desktop widths                          |
 | Hosting         | Cloudflare Workers static assets, built and deployed by Workers Builds                                              |
 | CI              | GitHub Actions on every PR and push to `main`                                                                       |
 | Updates         | Dependabot, weekly                                                                                                  |
@@ -24,14 +27,58 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
-| Command           | What it does                                                                           |
-| ----------------- | -------------------------------------------------------------------------------------- |
-| `npm run build`   | Builds the static site into `dist/`                                                    |
-| `npm run preview` | Serves `dist/` locally                                                                 |
-| `npm run check`   | Type-checks `.astro` and `.ts` files                                                   |
-| `npm run lint`    | ESLint                                                                                 |
-| `npm run format`  | Prettier, writing fixes                                                                |
-| `npm run deploy`  | Builds and deploys to Cloudflare from your machine (normally Workers Builds does this) |
+| Command                    | What it does                                                                           |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| `npm run new:post "Title"` | Starts a new blog post (see below)                                                     |
+| `npm run build`            | Builds the static site into `dist/`                                                    |
+| `npm run preview`          | Serves `dist/` locally                                                                 |
+| `npm run check`            | Type-checks `.astro` and `.ts` files                                                   |
+| `npm run lint`             | ESLint                                                                                 |
+| `npm run format`           | Prettier, writing fixes                                                                |
+| `npm run test:visual`      | Compares the build against the live site (run `npm run build` first)                   |
+| `npm run deploy`           | Builds and deploys to Cloudflare from your machine (normally Workers Builds does this) |
+
+## Writing
+
+### A blog post
+
+```bash
+npm run new:post "My post title"
+```
+
+This creates `src/content/blog/YYYY-MM-DD-my-post-title.md` with the front matter filled in and `draft: true`. Drafts show up in `npm run dev` but not on the live site. Write the post, fill in `description`, delete `draft: true`, and open a PR. The post appears at `/blog/<path>`, in the "Read more" list and the footer, and in the RSS feed at `/rss.xml`.
+
+Front matter is checked when the site builds (see `src/content.config.ts`), so a missing title or a malformed date fails the build instead of breaking the page. Use `.mdx` instead of `.md` to include components in a post.
+
+Prettier leaves `src/content/blog/` alone, so posts stay exactly as written.
+
+### A page
+
+Create `src/pages/<name>.md`:
+
+```md
+---
+layout: "@/layouts/PageLayout.astro"
+title: About
+description: One sentence for search engines and link previews.
+---
+
+Your content in Markdown.
+```
+
+It's served at `/<name>` with the site's navigation, mountains and footer. `src/pages/about.md` is the example. For a page that needs its own layout, use a `.astro` file instead.
+
+## Where things are
+
+| Path                   | What's there                                                                                                    |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `src/pages/`           | One file per URL: `index.astro` (home), `blog/`, `about.md`, `404.astro`, `rss.xml.ts`                          |
+| `src/layouts/`         | `BaseLayout` (head, fonts, global styles), `BlogLayout` (nav, mountains, footer), `PageLayout` (Markdown pages) |
+| `src/components/`      | One `.astro` file per section, next to its `.css.ts` styles                                                     |
+| `src/globals/`         | Colors (`tokens.ts`, `color.module.scss`), global styles, fonts                                                 |
+| `src/data/projects.ts` | The Featured Projects list                                                                                      |
+| `src/assets/`          | Images that Astro optimizes (profile photo, project screenshots)                                                |
+| `public/`              | Files served as-is (`crown.png`, images used in blog posts)                                                     |
 
 ## Deploys
 
@@ -41,3 +88,9 @@ Cloudflare Workers Builds is connected to this repo:
 - **Any other branch:** builds a preview. The preview URL is posted as a comment on the PR.
 
 `wrangler.jsonc` tells Cloudflare to serve `dist/` as static files and to use `404.html` for unknown URLs. There is no Worker code.
+
+## The visual test
+
+`tests/visual.spec.ts` loads each page on the reference site (`REFERENCE_URL`, default https://snailbit.es) and on this build, scrolls through so every reveal animation has run, takes full-page screenshots at 390, 768 and 1280 px wide, and fails if more than 0.5% of pixels differ. The CI run uploads the screenshots and diff images as the `visual-report` artifact.
+
+Until the domain moves to this site, the reference is the old Next.js site, so the test proves the port matches. After that, it compares each PR against what's live, so a dependency upgrade can't quietly change how the site looks. New pages need adding to `ROUTES` in the test once they're live.

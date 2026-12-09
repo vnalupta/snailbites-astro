@@ -6,3 +6,6 @@ public/
 test-results/
 playwright-report/
 tests/**/*-snapshots/
+
+# Blog posts stay exactly as written (Prettier would re-indent code inside them)
+src/content/blog/

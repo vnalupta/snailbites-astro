@@ -1,0 +1,19 @@
+/*
+ * Poppins, self-hosted from @fontsource/poppins (imported in BaseLayout).
+ *
+ * The fallback face matches what next/font generated for the old site
+ * (copied from snailbit.es's live CSS): Arial, resized so it takes up the
+ * same space as Poppins. Text doesn't jump when Poppins finishes loading.
+ */
+@font-face {
+  font-family: "Poppins Fallback";
+  src: local("Arial");
+  ascent-override: 92.33%;
+  descent-override: 30.78%;
+  line-gap-override: 8.79%;
+  size-adjust: 113.73%;
+}
+
+body {
+  font-family: "Poppins", "Poppins Fallback";
+}

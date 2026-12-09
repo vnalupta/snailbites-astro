@@ -1,0 +1,29 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Navigation from "@/components/Navigation.astro";
+import Mountains from "@/components/Mountains.astro";
+import Gradient from "@/components/Gradient.astro";
+import Footer from "@/components/Footer.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Blog - Snailbites - the digital home of Vincent Nalupta",
+  description = "Snailbites is the digital home of Vincent Nalupta, an Engineering Manager in NYC.",
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <header>
+    <Navigation />
+    <Mountains />
+  </header>
+  <main>
+    <slot />
+    <Gradient />
+    <Footer />
+  </main>
+</BaseLayout>

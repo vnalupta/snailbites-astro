@@ -1,0 +1,25 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import * as styles from "@/components/blogbody.css";
+import BlogFeed from "@/components/BlogFeed.astro";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<div class={styles.wrapper}>
+  <section class={styles.post}>
+    <h1>{post.data.title}</h1>
+
+    <div>
+      <Content />
+    </div>
+  </section>
+  <aside>
+    <BlogFeed showHeading={true} />
+  </aside>
+</div>

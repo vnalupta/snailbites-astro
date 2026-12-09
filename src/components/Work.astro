@@ -1,0 +1,187 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { COLOR } from "@/globals/tokens";
+import * as styles from "@/components/work.css";
+import { projects } from "@/data/projects";
+import imac from "@/assets/screenshots/work-imac.png";
+
+const screenshots = import.meta.glob<{ default: ImageMetadata }>("/src/assets/screenshots/*.png", {
+  eager: true,
+});
+const screenshotFor = (shortname: string) => {
+  const file = screenshots[`/src/assets/screenshots/${shortname}.png`];
+  if (!file) throw new Error(`Missing screenshot: src/assets/screenshots/${shortname}.png`);
+  return file.default;
+};
+
+const first = projects[0]!;
+---
+
+<div id="work">
+  <h2 style="text-align: center">Featured Projects</h2>
+  <section class={styles.container}>
+    <div class={styles.sidebarWrapper}>
+      <aside class={styles.sidebar}>
+        <ul class={styles.projectList}>
+          {projects.map((item, idx) => (
+            <li
+              class={[styles.projectListItem, idx === projects.length - 1 && styles.lastChild]
+                .filter(Boolean)
+                .join(" ")}
+            >
+              <a
+                class={styles.projectListLink}
+                style={`color: ${item.shortname === first.shortname ? COLOR.eggshell : COLOR.neon}`}
+                data-project={item.shortname}
+                href="#work"
+                role="button"
+              >
+                {item.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+      <div
+        class={styles.projectWrapper}
+        style={`background: url(${imac.src}) no-repeat 0 0`}
+        data-work-figure
+      >
+        <figure class={styles.project}>
+          <div class={styles.screenshotWrapper} style="opacity: 0" data-work-screenshots>
+            {projects.map((shot) => (
+              <Image
+                class={styles.screenshot}
+                src={screenshotFor(shot.shortname)}
+                width={580}
+                height={333}
+                densities={[1, 2]}
+                alt={shot.caption}
+                loading={shot.shortname === first.shortname ? "eager" : "lazy"}
+                style={`z-index: ${shot.shortname === first.shortname ? 10 : -1}`}
+                data-screenshot={shot.shortname}
+              />
+            ))}
+          </div>
+
+          {projects.map((item) => (
+            <template data-caption={item.shortname}>
+              {item.caption}
+              <br />
+              {item.url && " "}
+              {item.url && (
+                <a
+                  class={styles.projectCaptionLink}
+                  href={item.url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {item.link ?? "Link"} &rarr;
+                </a>
+              )}
+            </template>
+          ))}
+          <figcaption
+            class={`small ${styles.projectCaption}`}
+            style="bottom: -200px"
+            data-work-caption
+          >
+            {first.caption}
+            <br />
+            {first.url && " "}
+            {first.url && (
+              <a
+                class={styles.projectCaptionLink}
+                href={first.url}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {first.link ?? "Link"} &rarr;
+              </a>
+            )}
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { COLOR, FADE_TIMING } from "@/globals/tokens";
+  import { onFirstView } from "@/scripts/onFirstView";
+
+  const figure = document.querySelector("[data-work-figure]");
+  const screenshotWrapper = document.querySelector<HTMLElement>("[data-work-screenshots]");
+  const caption = document.querySelector<HTMLElement>("[data-work-caption]");
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-project]")];
+  const shots = [...document.querySelectorAll<HTMLImageElement>("[data-screenshot]")];
+
+  let current = links[0]?.dataset.project;
+
+  const setLoading = (loading: boolean) => {
+    if (screenshotWrapper) screenshotWrapper.style.opacity = loading ? "0" : "1";
+  };
+  const setDrawer = (open: boolean) => {
+    if (caption) caption.style.bottom = open ? "0" : "-200px";
+  };
+
+  const show = (shortname: string) => {
+    current = shortname;
+    links.forEach((link) => {
+      link.style.color = link.dataset.project === shortname ? COLOR.eggshell : COLOR.neon;
+    });
+    shots.forEach((img) => {
+      const selected = img.dataset.screenshot === shortname;
+      img.style.zIndex = selected ? "10" : "-1";
+      if (selected) img.loading = "eager";
+    });
+    const template = document.querySelector<HTMLTemplateElement>(
+      `template[data-caption="${shortname}"]`,
+    );
+    if (caption && template) caption.replaceChildren(template.content.cloneNode(true));
+  };
+
+  // Reveal the first project once the iMac is half in view.
+  onFirstView(
+    figure,
+    () => {
+      setTimeout(() => {
+        setLoading(false);
+        setDrawer(true);
+      }, 100);
+    },
+    { threshold: 0.5 },
+  );
+
+  // Switching projects: fade out and drop the caption, swap after FADE_TIMING,
+  // then fade back in and raise the caption.
+  const select = (link: HTMLAnchorElement) => {
+    const next = link.dataset.project;
+    if (!next || next === current) return;
+
+    setLoading(true);
+    setDrawer(false);
+    setTimeout(() => {
+      show(next);
+      setTimeout(() => {
+        setLoading(false);
+        setDrawer(true);
+      }, 200);
+    }, FADE_TIMING);
+  };
+
+  links.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault(); // stay put; the href is only there for keyboard focus
+      select(link);
+    });
+    // Links already respond to Enter; as buttons they should respond to Space too.
+    link.addEventListener("keydown", (event) => {
+      if (event.key === " ") {
+        event.preventDefault();
+        select(link);
+      }
+    });
+  });
+</script>

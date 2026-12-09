@@ -1,0 +1,19 @@
+---
+import { COLOR } from "@/globals/tokens";
+import * as styles from "@/components/mountains.css";
+
+const path = "M534.068 94.144l245.518 160.161L1150.933 0 1440 316H0z";
+---
+
+<section class={styles.wrapper}>
+  <div class={styles.mountain}>
+    <svg viewBox="0 0 1440 316" xmlns="http://www.w3.org/2000/svg" class={styles.bg}>
+      <path d={path} fill={COLOR.smoke} fill-rule="evenodd"></path>
+    </svg>
+  </div>
+  <div class={styles.mountain}>
+    <svg viewBox="0 0 1440 316" xmlns="http://www.w3.org/2000/svg">
+      <path d={path} fill={COLOR.ocean} fill-rule="evenodd"></path>
+    </svg>
+  </div>
+</section>

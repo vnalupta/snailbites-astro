@@ -1,0 +1,13 @@
+---
+import { getEntry } from "astro:content";
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import BlogBody from "@/components/BlogBody.astro";
+import { FEATURE_POST } from "@/utils/posts";
+
+const post = await getEntry("blog", FEATURE_POST);
+if (!post) throw new Error(`Feature post "${FEATURE_POST}" not found in src/content/blog/`);
+---
+
+<BlogLayout>
+  <BlogBody post={post} />
+</BlogLayout>

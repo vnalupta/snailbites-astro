@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import * as styles from "@/components/bio.css";
+import { base } from "@/components/button.css";
+import profile from "@/assets/profile.jpg";
+---
+
+<section class={styles.container}>
+  <div class={`${styles.column} ${styles.lhs}`}>
+    <div class={styles.bioWrapper}>
+      <svg viewBox="0 0 435 490" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bioCircle" x1="65.77%" y1="68.9%" x2="14.777%" y2="7.605%">
+            <stop stop-color="#3C4186" offset="0%"></stop>
+            <stop stop-color="#4F1C48" offset="100%"></stop>
+          </linearGradient>
+          <linearGradient id="bioRect" x1="22.991%" y1="0%" x2="50%" y2="83.112%">
+            <stop stop-color="#D6E307" offset="0%"></stop>
+            <stop stop-color="#125458" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+        <g fill="none" fill-rule="evenodd">
+          <circle fill="url(#bioCircle)" cx="180" cy="180" r="180"></circle>
+          <rect fill="url(#bioRect)" x="147" y="111" width="269" height="366" rx="6"></rect>
+        </g>
+      </svg>
+    </div>
+
+    <Image
+      class={styles.profile}
+      src={profile}
+      alt="Vincent Nalupta's shadow against some subway tiles."
+      width={240}
+      height={320}
+      densities={[1, 2]}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div
+    class={`${styles.column} ${styles.rhs}`}
+    style="transform: initial; opacity: 0"
+    data-bio-profile
+  >
+    <h2 class={styles.profileHeading} data-bio-heading>
+      HELLO!
+    </h2>
+    <p>My name is Vince and I am an Engineering Manager for Web platform things.</p>
+    <p>
+      I&apos;ve been building on the web since jQuery was king and rounded corners were made with
+      background images.
+    </p>
+    <p>
+      In my time as a dev, I built some of the{" "}
+      <a
+        href="https://www.commarts.com/webpicks/timothy-goodman"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Web&apos;s earliest responsive design sites
+      </a>{" "}
+      and given some{" "}
+      <a href="https://cssdevconf2016.sched.com/vnalupta" target="_blank" rel="noopener noreferrer">
+        fun talks
+      </a>
+      .
+    </p>
+    <p class={styles.profileClosing}>
+      I keep this space so I can still play with code for funsies. (Check out{" "}
+      <a
+        href="https://github.com/vnalupta/snailbites-astro/tree/main/src"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        the source
+      </a>{" "}
+      if you like!)
+    </p>
+
+    <a href="/blog" class={base}>
+      Read the Blog
+    </a>
+  </div>
+</section>
+
+<script>
+  import { onFirstView } from "@/scripts/onFirstView";
+
+  const profile = document.querySelector<HTMLElement>("[data-bio-profile]");
+  const heading = document.querySelector("[data-bio-heading]");
+
+  onFirstView(
+    heading,
+    () => {
+      if (!profile) return;
+      profile.style.transform = "translateX(0)";
+      profile.style.opacity = "1";
+    },
+    { threshold: 0.3 },
+  );
+</script>

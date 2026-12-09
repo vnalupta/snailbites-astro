@@ -1,0 +1,17 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import * as styles from "@/components/page.css";
+import { base } from "@/components/button.css";
+---
+
+<BlogLayout title="Page not found - Snailbites - the digital home of Vincent Nalupta">
+  <article class={styles.page}>
+    <h1>Lost in the mountains</h1>
+    <p>There&apos;s nothing at this address. It may have moved, or the link may have a typo.</p>
+    <p>
+      <a href="/" class={base}>
+        Back home
+      </a>
+    </p>
+  </article>
+</BlogLayout>

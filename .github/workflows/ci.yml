@@ -27,3 +27,27 @@ jobs:
       - run: npm run lint
       - run: npm run check
       - run: npm run build
+
+  visual:
+    name: Looks the same as snailbit.es
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Compare every page against the live site at 3 widths
+        run: npm run test:visual
+        env:
+          REFERENCE_URL: https://snailbit.es
+      - name: Upload screenshots and diffs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-report
+          path: playwright-report/
+          retention-days: 14

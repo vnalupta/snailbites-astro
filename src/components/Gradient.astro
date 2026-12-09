@@ -1,0 +1,67 @@
+---
+import * as styles from "@/components/gradient.css";
+---
+
+<section class={styles.container}>
+  <svg
+    viewBox="0 0 1440 380"
+    xmlns="http://www.w3.org/2000/svg"
+    style="position: relative; z-index: 1"
+  >
+    <defs>
+      <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="duskMountain">
+        <stop stop-color="#8E99AC"></stop>
+        <stop stop-color="#4F1C48" offset="100%"></stop>
+      </linearGradient>
+    </defs>
+
+    <ellipse
+      class={styles.cloud1}
+      fill="#D8D8D8"
+      cx="171.5"
+      cy="14.5"
+      rx="203.5"
+      ry="21.5"
+    ></ellipse>
+
+    <ellipse
+      class={styles.cloud2}
+      fill="#D8D8D8"
+      cx="171.5"
+      cy="14.5"
+      rx="171.5"
+      ry="14.5"
+      style="animation: inherit"
+      data-drifting-cloud
+    ></ellipse>
+
+    <ellipse
+      class={styles.cloud3}
+      fill="#D8D8D8"
+      cx="171.5"
+      cy="14.5"
+      rx="153.5"
+      ry="11.5"
+    ></ellipse>
+
+    <path
+      d="M0 3041.525l558.176-162.19 256.6 162.19L1202.885 2784l302.113 319.999.002.001v66H0v-128.475z"
+      transform="translate(0 -2784)"
+      fill="url(#duskMountain)"
+      fill-rule="evenodd"
+      opacity=".2"
+    ></path>
+  </svg>
+  <div class={styles.sun}>
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="50" fill="#D6E307" fill-rule="evenodd"></circle>
+    </svg>
+  </div>
+</section>
+
+<script>
+  // The middle cloud drifts back and forth once the page has loaded
+  // (the old site started it as soon as React mounted).
+  const cloud = document.querySelector<SVGElement>("[data-drifting-cloud]");
+  if (cloud) cloud.style.animation = "4500ms moveHorizontal infinite alternate";
+</script>
