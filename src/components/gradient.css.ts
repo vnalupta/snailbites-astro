@@ -32,12 +32,17 @@ export const sun = style({
 /*
  * The drawn sun (Gradient drawn): an outline traces itself clockwise from the
  * top, then the sun fills in. A script adds data-lit to the sun to play it.
+ *
+ * The stroke width is in the sun's own units (its viewBox is 100 wide), so it
+ * scales with the sun: 1.5 is about the journey line's 2.5px at common screen
+ * heights. Don't use vector-effect: non-scaling-stroke here; browsers then lay
+ * the dash out in screen pixels instead of pathLength units, and the outline
+ * stops partway round.
  */
 export const sunOutline = style({
   fill: "none",
   stroke: COLOR.eggshell,
-  strokeWidth: 2.5,
-  vectorEffect: "non-scaling-stroke",
+  strokeWidth: 1.5,
   strokeDasharray: 1,
   strokeDashoffset: 1,
   transformBox: "fill-box",

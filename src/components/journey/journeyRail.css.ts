@@ -39,6 +39,8 @@ export const link = style({
   gap: "10px",
   padding: "6px 4px",
   textDecoration: "none",
+  // The global a:hover rule underlines links; the dots never should be.
+  ":hover": { textDecoration: "none" },
   ":focus-visible": { outline: "none" },
 });
 
