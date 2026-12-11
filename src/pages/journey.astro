@@ -14,6 +14,12 @@ import JourneyRail from "@/components/journey/JourneyRail.astro";
 import * as styles from "@/components/journey/journey.css";
 ---
 
+<!--
+Bugs:
+line around moon doesn't completely encircle it
+should not be an underline underneath slide navigation links
+change sketch link to figma
+ -->
 <BaseLayout
   title="Journey - Snailbites - the digital home of Vincent Nalupta"
   description="One line, drawn through the posts behind this site."
@@ -24,43 +30,45 @@ import * as styles from "@/components/journey/journey.css";
   <main role="main" class={styles.journey} data-journey>
     <JourneyLine />
 
-    <JourneyIntro kicker="A journey">
-      Every post is connected <em>by one line.</em>
+    <JourneyIntro kicker="My journey">
+      How to build a <em>Design Engineer</em>
     </JourneyIntro>
 
-    <JourneySlide side="left" kicker="January 2016" title="Wrangling CSS">
+    <JourneySlide side="left" kicker="January 2016" title="Design & Build">
       <p>
-        Placeholder copy. Where it started: taking a stylesheet that had grown wild and bringing it
-        back under control.
+        I built ExpressionEngine and Wordpress sites, designing themes and pages in Photoshop using 960 grid.</p>
+        <p>For some of the cutting edge work we did on responsive web, I won awards.
       </p>
       <p>
         <a href="/blog/wrangling-your-css">Wrangling Your CSS Into Submission &rarr;</a>
       </p>
     </JourneySlide>
 
-    <JourneySlide side="right" kicker="January 2016" title="Making it standard">
-      <p>Placeholder copy. Turning the lessons into standards a whole team could follow.</p>
+    <JourneySlide side="right" kicker="January 2016" title="CSS Architecture">
+      <p>I managed enterprise-level CSS architecture, optimizing for performance and reusability.</p>
       <p>
         <a href="/blog/css-standardization">Making Your Code Standard &rarr;</a>
       </p>
     </JourneySlide>
 
-    <JourneySlide side="left" kicker="February 2016" title="Styleguides first">
-      <p>Placeholder copy. Building the styleguide first, and the pages from it.</p>
+    <JourneySlide side="left" kicker="February 2016" title="Design Language System">
+      <p>I built an industry-first design system to enable rapid-prototyping, brand design consistency, and more efficient delivery through streamlined delivery and communication.</p>
+      <p>For my talk on this year long effort, I won an award.</p>
       <p>
         <a href="/blog/styleguide-driven-development">Styleguide Driven Development &rarr;</a>
       </p>
     </JourneySlide>
 
-    <JourneySlide side="right" kicker="2016" title="Design as an API">
-      <p>Placeholder copy. Treating design decisions like an interface other people build on.</p>
+    <JourneySlide side="right" kicker="2016" title="Design Systems at Scale">
+      <p>I managed teams that supported infrastructure for over 2500 internal Spotify customers, including the routing platform for spotify.com.</p>
+      <p>From this experience I learned how to create and measure impact of internal platform systems.</p>
       <p>
         <a href="/blog/design-apis">Design APIs &rarr;</a>
       </p>
     </JourneySlide>
 
     <JourneySlide side="left" kicker="October 2019" title="Starting over">
-      <p>Placeholder copy. Redesigning this site from a sketch of the mountains.</p>
+      <p>I served over 3000 internal customers as a manager of the PayPal Design Systems team.</p>
       <p>
         <a href="/blog/redesign">Redesign &rarr;</a>
       </p>
