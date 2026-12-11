@@ -9,4 +9,9 @@
     // Unknown URLs get src/pages/404.astro with a real 404 status.
     "not_found_handling": "404-page",
   },
+  // Required for PR previews: Workers Builds runs `wrangler preview` for every
+  // branch other than main. Empty because previews use the same top-level
+  // settings as production (the site has no bindings, vars or secrets).
+  // https://developers.cloudflare.com/workers/previews/configuration/#wrangler-configuration-file
+  "previews": {},
 }
