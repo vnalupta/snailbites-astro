@@ -1,0 +1,80 @@
+---
+/*
+ * The journey: one line drawn down the page through every slide.
+ * Add, remove or reorder <JourneySlide>s; the line and the rail follow.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Navigation from "@/components/Navigation.astro";
+import Gradient from "@/components/Gradient.astro";
+import Footer from "@/components/Footer.astro";
+import JourneyIntro from "@/components/journey/JourneyIntro.astro";
+import JourneySlide from "@/components/journey/JourneySlide.astro";
+import JourneyLine from "@/components/journey/JourneyLine.astro";
+import JourneyRail from "@/components/journey/JourneyRail.astro";
+import * as styles from "@/components/journey/journey.css";
+---
+
+<BaseLayout
+  title="Journey - Snailbites - the digital home of Vincent Nalupta"
+  description="One line, drawn through the posts behind this site."
+>
+  <header>
+    <Navigation />
+  </header>
+  <main role="main" class={styles.journey} data-journey>
+    <JourneyLine />
+
+    <JourneyIntro kicker="A journey">
+      Every post is connected <em>by one line.</em>
+    </JourneyIntro>
+
+    <JourneySlide side="left" kicker="January 2016" title="Wrangling CSS">
+      <p>
+        Placeholder copy. Where it started: taking a stylesheet that had grown wild and bringing it
+        back under control.
+      </p>
+      <p>
+        <a href="/blog/wrangling-your-css">Wrangling Your CSS Into Submission &rarr;</a>
+      </p>
+    </JourneySlide>
+
+    <JourneySlide side="right" kicker="January 2016" title="Making it standard">
+      <p>Placeholder copy. Turning the lessons into standards a whole team could follow.</p>
+      <p>
+        <a href="/blog/css-standardization">Making Your Code Standard &rarr;</a>
+      </p>
+    </JourneySlide>
+
+    <JourneySlide side="left" kicker="February 2016" title="Styleguides first">
+      <p>Placeholder copy. Building the styleguide first, and the pages from it.</p>
+      <p>
+        <a href="/blog/styleguide-driven-development">Styleguide Driven Development &rarr;</a>
+      </p>
+    </JourneySlide>
+
+    <JourneySlide side="right" kicker="2016" title="Design as an API">
+      <p>Placeholder copy. Treating design decisions like an interface other people build on.</p>
+      <p>
+        <a href="/blog/design-apis">Design APIs &rarr;</a>
+      </p>
+    </JourneySlide>
+
+    <JourneySlide side="left" kicker="October 2019" title="Starting over">
+      <p>Placeholder copy. Redesigning this site from a sketch of the mountains.</p>
+      <p>
+        <a href="/blog/redesign">Redesign &rarr;</a>
+      </p>
+    </JourneySlide>
+
+    <div class={styles.runway} aria-hidden="true"></div>
+    <Gradient drawn />
+    <Footer />
+  </main>
+  <JourneyRail />
+</BaseLayout>
+
+<script>
+  import { initJourney } from "@/scripts/journey/story";
+
+  initJourney();
+</script>

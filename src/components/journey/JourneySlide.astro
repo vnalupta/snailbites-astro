@@ -1,0 +1,37 @@
+---
+/**
+ * One slide of the journey. The copy sits in the `side` half and the line
+ * bends through the other half. `title` is the slide's heading and its label
+ * on the rail; the slide's id (for links like /journey#the-spark) comes from
+ * the title unless you pass one.
+ *
+ *   <JourneySlide side="left" kicker="2016" title="The spark">
+ *     <p>Anything: text, images, components.</p>
+ *     <a href="/blog/wrangling-your-css">Read the post &rarr;</a>
+ *   </JourneySlide>
+ */
+import * as styles from "@/components/journey/journeySlide.css";
+
+interface Props {
+  title: string;
+  side: "left" | "right";
+  kicker?: string;
+  id?: string;
+}
+
+const { title, side, kicker } = Astro.props;
+const id =
+  Astro.props.id ??
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+---
+
+<section class={styles.slide[side]} id={id} data-journey-slide data-side={side} data-title={title}>
+  <div class={styles.copy} data-journey-copy>
+    {kicker && <p class={styles.kicker}>{kicker}</p>}
+    <h2>{title}</h2>
+    <slot />
+  </div>
+</section>

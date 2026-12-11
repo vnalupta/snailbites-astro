@@ -1,0 +1,12 @@
+---
+/** The journey line and its pen tip. The path is drawn by src/scripts/journey/story.ts. */
+import * as styles from "@/components/journey/journeyLine.css";
+---
+
+<svg class={styles.svg} aria-hidden="true" data-journey-line>
+  <path class={styles.path} data-journey-path></path>
+  <g class={styles.tip} data-journey-tip>
+    <circle class={styles.tipRing} r="14"></circle>
+    <circle class={styles.tipDot} r="5.5"></circle>
+  </g>
+</svg>

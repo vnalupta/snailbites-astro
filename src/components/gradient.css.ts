@@ -1,4 +1,5 @@
-import { style } from "@vanilla-extract/css";
+import { style, globalStyle } from "@vanilla-extract/css";
+import { COLOR } from "@/globals/tokens";
 
 export const container = style({
   position: "relative",
@@ -26,4 +27,35 @@ export const sun = style({
   right: "12vh",
   top: "-9vh",
   opacity: 0.85,
+});
+
+/*
+ * The drawn sun (Gradient drawn): an outline traces itself clockwise from the
+ * top, then the sun fills in. A script adds data-lit to the sun to play it.
+ */
+export const sunOutline = style({
+  fill: "none",
+  stroke: COLOR.eggshell,
+  strokeWidth: 2.5,
+  vectorEffect: "non-scaling-stroke",
+  strokeDasharray: 1,
+  strokeDashoffset: 1,
+  transformBox: "fill-box",
+  transformOrigin: "center",
+  transform: "rotate(-90deg)",
+  transition: "stroke-dashoffset 1.1s cubic-bezier(0.65, 0, 0.35, 1)",
+});
+
+export const sunFill = style({
+  opacity: 0,
+  transition: "opacity 0.6s",
+});
+
+globalStyle(`[data-sun][data-lit] ${sunOutline}`, {
+  strokeDashoffset: 0,
+});
+
+globalStyle(`[data-sun][data-lit] ${sunFill}`, {
+  opacity: 1,
+  transitionDelay: "0.85s",
 });

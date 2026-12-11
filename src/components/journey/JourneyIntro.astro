@@ -1,0 +1,32 @@
+---
+/**
+ * The journey's opening screen. Clicking anywhere on it (or Begin, or
+ * scrolling down) starts the line and glides to the first slide.
+ *
+ *   <JourneyIntro kicker="A scroll story">Every slide is connected <em>by one line.</em></JourneyIntro>
+ */
+import * as styles from "@/components/journey/journeyIntro.css";
+import { base } from "@/components/button.css";
+
+interface Props {
+  /** Small label above the title */
+  kicker?: string;
+}
+
+const { kicker } = Astro.props;
+---
+
+<section class={styles.intro} data-journey-intro>
+  <div class={styles.copy} data-journey-intro-copy>
+    {kicker && <p class={styles.kicker}>{kicker}</p>}
+    <h1 class={styles.title}>
+      <slot />
+    </h1>
+    <button type="button" class={base} data-journey-begin>
+      Begin
+    </button>
+    <div class={styles.cue} aria-hidden="true" data-journey-cue>
+      <i class={styles.cueLine}></i>
+    </div>
+  </div>
+</section>
