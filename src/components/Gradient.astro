@@ -1,5 +1,16 @@
 ---
 import * as styles from "@/components/gradient.css";
+
+interface Props {
+  /**
+   * Start the sun as an empty outline that a line can draw into: the journey
+   * page's line traces it and fills it in. Off everywhere else, where the sun
+   * looks as it always has.
+   */
+  drawn?: boolean;
+}
+
+const { drawn = false } = Astro.props;
 ---
 
 <section class={styles.container}>
@@ -52,9 +63,21 @@ import * as styles from "@/components/gradient.css";
       opacity=".2"
     ></path>
   </svg>
-  <div class={styles.sun}>
-    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="50" cy="50" r="50" fill="#D6E307" fill-rule="evenodd"></circle>
+  <div class={styles.sun} data-sun={drawn ? "" : undefined}>
+    <svg
+      viewBox="0 0 100 100"
+      xmlns="http://www.w3.org/2000/svg"
+      style={drawn ? "overflow: visible" : undefined}
+    >
+      <circle
+        cx="50"
+        cy="50"
+        r="50"
+        fill="#D6E307"
+        fill-rule="evenodd"
+        class={drawn ? styles.sunFill : undefined}
+      ></circle>
+      {drawn && <circle class={styles.sunOutline} cx="50" cy="50" r="50" pathLength="1" />}
     </svg>
   </div>
 </section>

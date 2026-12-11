@@ -68,6 +68,27 @@ Your content in Markdown.
 
 It's served at `/<name>` with the site's navigation, mountains and footer. `src/pages/about.md` is the example. For a page that needs its own layout, use a `.astro` file instead.
 
+### The journey page
+
+`/journey` is a scroll story: an intro with a Begin button, then slides down the page, with one line that draws itself as you scroll, bends around each slide's text and ends by tracing and filling the footer's sun. Dots on the right jump to each slide.
+
+It's one hand-written page, `src/pages/journey.astro`. Each slide is a `<JourneySlide>`:
+
+```astro
+<JourneySlide side="left" kicker="2016" title="Wrangling CSS">
+  <p>Anything: text, images, components.</p>
+  <p>
+    <a href="/blog/wrangling-your-css">Read the post &rarr;</a>
+  </p>
+</JourneySlide>
+```
+
+- `side` is the half the text sits in; the line bends through the other half.
+- `title` is the slide's heading and its label on the dots. It also gives the slide an id, so `/journey#wrangling-css` links straight to it (pass `id` to choose your own).
+- Add, remove or reorder slides and the line and dots follow; nothing else to update.
+
+The pieces: `src/components/journey/` (intro, slide, line, dots, each with its `.css.ts`), `src/scripts/journey/geometry.ts` (the line's shape), `src/scripts/journey/story.ts` (scrolling, Begin, dots, drawing), and `src/scripts/journey/settings.ts` (speeds and distances to tweak). Smooth scrolling comes from [Lenis](https://lenis.darkroom.engineering), loaded only on this page.
+
 ## Where things are
 
 | Path                   | What's there                                                                                                    |
