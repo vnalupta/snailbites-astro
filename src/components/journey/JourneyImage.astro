@@ -1,8 +1,9 @@
 ---
 /**
  * A picture in a journey slide, shown in a device: on a laptop's screen
- * (the default) or in a code editor window. The device is as wide as the
- * slide's text. Put it after the copy, above the slide's link:
+ * (the default), in a code editor or web browser window, or on a phone. The
+ * device is as wide as the slide's text; the phone is narrower. Put it after
+ * the copy, above the slide's link:
  *
  *   import tgoodman from "@/assets/screenshots/tgoodman.png";
  *
@@ -12,20 +13,27 @@
  *     <p><a href="/blog/wrangling-your-css">Read the post &rarr;</a></p>
  *   </JourneySlide>
  *
+ * `frame` picks another device:
+ *
  *   <JourneyImage frame="editor" src="/assets/blogs/standard-after.png" alt="…" />
+ *   <JourneyImage frame="browser" src={dls} alt="…" />
+ *   <JourneyImage frame="phone" src={paypal} alt="…" />
  *
  * `src` is an image imported from src/assets/ (served in sizes to fit), or
  * the path of one in public/, such as a blog post's image (served as is).
  *
- * The laptop's screen is the shape of the site's screenshots (580 x 333), so
- * those fit exactly. The editor shows code from the top, as wide as the
- * window. Pictures of other shapes fill the opening and are trimmed (see
- * frames.ts). It rises in with the rest of the slide's copy.
+ * The laptop's screen and the browser's page are the shape of the site's
+ * screenshots (580 x 333), and the phone's screen the shape of an iPhone
+ * screenshot, so those fit exactly. The editor shows code from the top, as
+ * wide as the window. Pictures of other shapes fill the opening and are
+ * trimmed (see frames.ts). It rises in with the rest of the slide's copy.
  */
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import laptop from "@/assets/devices/laptop.svg?url";
 import editor from "@/assets/devices/editor.svg?url";
+import browser from "@/assets/devices/browser.svg?url";
+import phone from "@/assets/devices/phone.svg?url";
 import { FRAMES, type Frame } from "@/components/journey/frames";
 import * as styles from "@/components/journey/journeyImage.css";
 
@@ -40,13 +48,16 @@ interface Props {
 
 const { src, alt, frame = "laptop" } = Astro.props;
 
-const drawings: Record<Frame, string> = { laptop, editor };
+const drawings: Record<Frame, string> = { laptop, editor, browser, phone };
 
-// How much of the device's width the picture takes, for `sizes`: the device
-// is the copy column on phones, and at most 38vw or 460px on larger screens.
-const { drawing, opening } = FRAMES[frame];
-const share = opening.width / drawing.width;
-const sizes = `(max-width: 759px) calc((100vw - 108px) * ${share.toFixed(2)}), min(${(38 * share).toFixed(1)}vw, ${Math.round(460 * share)}px)`;
+// How wide the picture shows, for `sizes`. The device is as wide as the copy
+// column (the screen less 108px on phones, 38vw on larger screens), up to its
+// own widest: its width in ch, at about 10.4px a ch. The picture takes its
+// opening's share of that.
+const { drawing, opening, width } = FRAMES[frame];
+const share = (opening.width / drawing.width).toFixed(3);
+const widest = Math.round(width * 10.4);
+const sizes = `(max-width: 759px) calc(min(100vw - 108px, ${widest}px) * ${share}), calc(min(38vw, ${widest}px) * ${share})`;
 
 // Never wider than the original; the browser picks one using `sizes`.
 const widths =
@@ -56,10 +67,10 @@ const widths =
 ---
 
 <div
-  class:list={[styles.frame[frame], frame === "editor" && styles.window]}
+  class:list={[styles.frame[frame], styles.frameExtras[frame]]}
   style={`background-image: url("${drawings[frame]}")`}
 >
-  <div class:list={[styles.screen[frame], frame === "laptop" && styles.glass]}>
+  <div class:list={[styles.screen[frame], styles.screenExtras[frame]]}>
     {typeof src === "string" ? (
       <img class={styles.image[frame]} src={src} alt={alt} loading="lazy" decoding="async" />
     ) : (
