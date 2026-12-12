@@ -11,6 +11,8 @@ import JourneyIntro from "@/components/journey/JourneyIntro.astro";
 import JourneySlide from "@/components/journey/JourneySlide.astro";
 import JourneyLine from "@/components/journey/JourneyLine.astro";
 import JourneyRail from "@/components/journey/JourneyRail.astro";
+import JourneyImage from "@/components/journey/JourneyImage.astro";
+import tgoodman from "@/assets/screenshots/tgoodman.png";
 import * as styles from "@/components/journey/journey.css";
 ---
 
@@ -34,6 +36,7 @@ import * as styles from "@/components/journey/journey.css";
         960 grid.
       </p>
       <p>For some of the cutting edge work we did on responsive web, I won awards.</p>
+      <JourneyImage src={tgoodman} alt="The Tim Goodman portfolio site" />
       <p>
         <a href="/blog/wrangling-your-css">Wrangling Your CSS Into Submission &rarr;</a>
       </p>

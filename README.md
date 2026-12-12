@@ -77,6 +77,7 @@ It's one hand-written page, `src/pages/journey.astro`. Each slide is a `<Journey
 ```astro
 <JourneySlide side="left" kicker="2016" title="Wrangling CSS">
   <p>Anything: text, images, components.</p>
+  <JourneyImage src={tgoodman} alt="The Tim Goodman portfolio site" />
   <p>
     <a href="/blog/wrangling-your-css">Read the post &rarr;</a>
   </p>
@@ -85,9 +86,10 @@ It's one hand-written page, `src/pages/journey.astro`. Each slide is a `<Journey
 
 - `side` is the half the text sits in; the line bends through the other half.
 - `title` is the slide's heading and its label on the dots. It also gives the slide an id, so `/journey#wrangling-css` links straight to it (pass `id` to choose your own).
+- `<JourneyImage>` adds a picture above the slide's link, shown on a laptop screen; the laptop is as wide as the text. Screenshots the shape of the ones in `src/assets/screenshots/` (580 × 333) fit the screen exactly; other shapes are trimmed to fill it. The laptop is `src/assets/devices/laptop.svg`. Import the image from `src/assets/` at the top of the page (`import tgoodman from "@/assets/screenshots/tgoodman.png";`) and give it `alt` text.
 - Add, remove or reorder slides and the line and dots follow; nothing else to update.
 
-The pieces: `src/components/journey/` (intro, slide, line, dots, each with its `.css.ts`), `src/scripts/journey/geometry.ts` (the line's shape), `src/scripts/journey/story.ts` (scrolling, Begin, dots, drawing), and `src/scripts/journey/settings.ts` (speeds and distances to tweak). Smooth scrolling comes from [Lenis](https://lenis.darkroom.engineering), loaded only on this page.
+The pieces: `src/components/journey/` (intro, slide, image, line, dots, each with its `.css.ts`), `src/scripts/journey/geometry.ts` (the line's shape), `src/scripts/journey/story.ts` (scrolling, Begin, dots, drawing), and `src/scripts/journey/settings.ts` (speeds and distances to tweak). Smooth scrolling comes from [Lenis](https://lenis.darkroom.engineering), loaded only on this page.
 
 ## Where things are
 

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 655" width="1200" height="655">
+  <!--
+    A laptop, seen from the front, drawn for JourneyImage. The screen
+    opening is x 158, y 40, 884 x 507.5, the same shape as the site's
+    screenshots (580 x 333). journeyImage.css.ts places the picture there,
+    so keep the two in step if you change it.
+  -->
+  <defs>
+    <linearGradient id="lid-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9dbdf" />
+      <stop offset="1" stop-color="#9a9da3" />
+    </linearGradient>
+    <linearGradient id="hinge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3b3f" />
+      <stop offset="1" stop-color="#151517" />
+    </linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1f2f4" />
+      <stop offset="0.35" stop-color="#d3d5d9" />
+      <stop offset="1" stop-color="#8e9197" />
+    </linearGradient>
+    <linearGradient id="notch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a7aab0" />
+      <stop offset="1" stop-color="#c9cbcf" />
+    </linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- shadow on the table -->
+  <ellipse cx="600" cy="631" rx="600" ry="22" fill="url(#shadow)" />
+
+  <!-- lid: aluminium edge, black glass, screen -->
+  <rect x="126" y="6" width="948" height="585" rx="36" fill="url(#lid-edge)" />
+  <rect x="132" y="12" width="936" height="575" rx="31" fill="#0d0d0f" />
+  <rect x="158" y="40" width="884" height="507.5" rx="4" fill="#1b1c20" />
+  <circle cx="600" cy="26" r="4.5" fill="#26272c" />
+  <circle cx="600" cy="26" r="2" fill="#3d4a5c" />
+
+  <!-- hinge -->
+  <rect x="150" y="587" width="900" height="10" fill="url(#hinge)" />
+
+  <!-- base, with the thumb notch for opening the lid -->
+  <path
+    d="M40 597 H1160 V607 C1160 617 1148 627 1128 627 H72 C52 627 40 617 40 607 Z"
+    fill="url(#deck)"
+  />
+  <path d="M520 597 H680 V601 C680 605 676 607 670 607 H530 C524 607 520 605 520 601 Z" fill="url(#notch)" />
+  <rect x="40" y="597" width="1120" height="1.5" fill="#ffffff" fill-opacity="0.7" />
+</svg>
