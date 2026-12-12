@@ -1,41 +1,48 @@
-import { style } from "@vanilla-extract/css";
+import { style, styleVariants } from "@vanilla-extract/css";
+import { FRAMES } from "@/components/journey/frames";
+
+const percent = (n: number, of: number) => `${(n / of) * 100}%`;
 
 /*
- * The laptop drawing (src/assets/devices/laptop.svg) and where its screen
- * opening sits in it, in the drawing's own units. Keep these in step with
- * the SVG.
+ * The whole device is as wide as the slide's paragraphs: they stop at 42ch
+ * of 1.05rem, weight 300 text (journeySlide.css.ts, globals/styles.scss), so
+ * the device takes the same font size and weight to measure its ch the same
+ * way. The drawing is its background.
  */
-const DRAWING = { width: 1200, height: 655 };
-const SCREEN = { x: 158, y: 40, width: 884, height: 507.5 };
-
-const across = (n: number) => `${(n / DRAWING.width) * 100}%`;
-const down = (n: number) => `${(n / DRAWING.height) * 100}%`;
-
-/*
- * As wide as the slide's paragraphs: they stop at 42ch of 1.05rem, weight
- * 300 text (journeySlide.css.ts, globals/styles.scss), so the laptop takes
- * the same font size and weight to measure its ch the same way.
- */
-export const laptop = style({
+const device = style({
   position: "relative",
   width: "100%",
   maxWidth: "42ch",
-  aspectRatio: `${DRAWING.width} / ${DRAWING.height}`,
   fontSize: "1.05rem",
   fontWeight: 300,
   backgroundRepeat: "no-repeat",
   backgroundSize: "100% 100%",
 });
 
-export const screen = style({
+const opening = style({
   position: "absolute",
-  left: across(SCREEN.x),
-  top: down(SCREEN.y),
-  width: across(SCREEN.width),
-  height: down(SCREEN.height),
   overflow: "hidden",
+});
+
+export const frame = styleVariants(FRAMES, ({ drawing }) => [
+  device,
+  { aspectRatio: `${drawing.width} / ${drawing.height}` },
+]);
+
+export const screen = styleVariants(FRAMES, ({ drawing, opening: o }) => [
+  opening,
+  {
+    left: percent(o.x, drawing.width),
+    top: percent(o.y, drawing.height),
+    width: percent(o.width, drawing.width),
+    height: percent(o.height, drawing.height),
+  },
+]);
+
+// The laptop's screen is glass: round its corners a touch and add a faint
+// reflection across it.
+export const glass = style({
   borderRadius: "2px",
-  // A faint reflection across the glass.
   "::after": {
     content: '""',
     position: "absolute",
@@ -45,10 +52,16 @@ export const screen = style({
   },
 });
 
-export const image = style({
+// The editor is a window floating above the page.
+export const window = style({
+  filter: "drop-shadow(0 12px 24px rgb(0 0 0 / 0.35))",
+});
+
+const picture = style({
   display: "block",
   width: "100%",
   height: "100%",
   objectFit: "cover",
-  objectPosition: "top",
 });
+
+export const image = styleVariants(FRAMES, ({ keep }) => [picture, { objectPosition: keep }]);

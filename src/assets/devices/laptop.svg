@@ -2,7 +2,7 @@
   <!--
     A laptop, seen from the front, drawn for JourneyImage. The screen
     opening is x 158, y 40, 884 x 507.5, the same shape as the site's
-    screenshots (580 x 333). journeyImage.css.ts places the picture there,
+    screenshots (580 x 333). frames.ts places the picture there,
     so keep the two in step if you change it.
   -->
   <defs>
