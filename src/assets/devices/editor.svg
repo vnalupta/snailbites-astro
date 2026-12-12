@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 752" width="1000" height="752">
+  <!--
+    A code editor window in a dark theme, drawn for JourneyImage. The code
+    sits in the opening at x 96, y 80, 820 x 640; frames.ts places the
+    picture there, so keep the two in step if you change it. The editor's
+    background is #202020 so dark code screenshots blend into it.
+  -->
+  <defs>
+    <clipPath id="window">
+      <rect width="1000" height="752" rx="12" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#window)">
+    <rect width="1000" height="752" fill="#181818" />
+
+    <!-- title bar: window buttons and the search box -->
+    <circle cx="22" cy="18" r="6" fill="#ff5f57" />
+    <circle cx="42" cy="18" r="6" fill="#febc2e" />
+    <circle cx="62" cy="18" r="6" fill="#28c840" />
+    <rect x="340" y="8" width="320" height="20" rx="6" fill="#222222" stroke="#3c3c3c" />
+    <circle cx="456" cy="17.5" r="4" fill="none" stroke="#9d9d9d" stroke-width="1.5" />
+    <path d="M459 20.5 L462.5 24" stroke="#9d9d9d" stroke-width="1.5" stroke-linecap="round" />
+    <rect x="470" y="15.5" width="72" height="4" rx="2" fill="#6e6e6e" />
+    <rect x="0" y="36" width="1000" height="1" fill="#2b2b2b" />
+
+    <!-- activity bar: explorer (active), search, source control, extensions -->
+    <rect x="47" y="37" width="1" height="693" fill="#2b2b2b" />
+    <rect x="0" y="48" width="2" height="36" fill="#0078d4" />
+    <g fill="none" stroke-width="2" stroke-linejoin="round">
+      <path d="M17 56 H27 L31 60 V76 H17 Z M21 56 V52 H31" stroke="#d7d7d7" />
+      <circle cx="23" cy="112" r="6" stroke="#868686" />
+      <path d="M27.5 116.5 L32 121" stroke="#868686" stroke-linecap="round" />
+      <circle cx="19" cy="152" r="3" stroke="#868686" />
+      <circle cx="19" cy="170" r="3" stroke="#868686" />
+      <circle cx="29" cy="157" r="3" stroke="#868686" />
+      <path d="M19 155 V167 M29 160 C29 165 19 163 19 167" stroke="#868686" />
+      <path d="M15 200 H23 V208 H15 Z M25 200 H33 V208 H25 Z M15 210 H23 V218 H15 Z M26 207 L30 203 L34 207 L30 211 Z" stroke="#868686" />
+    </g>
+
+    <!-- tabs: the open file is active -->
+    <rect x="48" y="37" width="952" height="34" fill="#181818" />
+    <rect x="48" y="37" width="170" height="34" fill="#202020" />
+    <rect x="48" y="37" width="170" height="2" fill="#0078d4" />
+    <rect x="64" y="49" width="10" height="10" rx="2" fill="#4f9fd8" />
+    <rect x="82" y="51.5" width="88" height="5" rx="2.5" fill="#cccccc" />
+    <path d="M196 50 L204 58 M204 50 L196 58" stroke="#cccccc" stroke-width="1.5" stroke-linecap="round" />
+    <rect x="218" y="37" width="1" height="34" fill="#2b2b2b" />
+    <rect x="234" y="49" width="10" height="10" rx="2" fill="#8a6d3b" />
+    <rect x="252" y="51.5" width="72" height="5" rx="2.5" fill="#6e6e6e" />
+    <rect x="340" y="37" width="1" height="34" fill="#2b2b2b" />
+    <rect x="341" y="70" width="659" height="1" fill="#2b2b2b" />
+
+    <!-- editor -->
+    <rect x="48" y="71" width="952" height="659" fill="#202020" />
+
+    <!-- minimap and scrollbar -->
+    <g opacity="0.55">
+      <rect x="932" y="84" width="40" height="2" fill="#6a9955" />
+      <rect x="932" y="88" width="46" height="2" fill="#6a9955" />
+      <rect x="932" y="92" width="40" height="2" fill="#6a9955" />
+      <rect x="932" y="98" width="34" height="2" fill="#d7ba7d" />
+      <rect x="936" y="102" width="30" height="2" fill="#4fc1ff" />
+      <rect x="932" y="106" width="4" height="2" fill="#cccccc" />
+      <rect x="932" y="116" width="38" height="2" fill="#d7ba7d" />
+      <rect x="936" y="120" width="20" height="2" fill="#9cdcfe" />
+      <rect x="936" y="124" width="24" height="2" fill="#9cdcfe" />
+      <rect x="936" y="128" width="26" height="2" fill="#9cdcfe" />
+      <rect x="936" y="132" width="16" height="2" fill="#9cdcfe" />
+      <rect x="936" y="138" width="44" height="2" fill="#c586c0" />
+      <rect x="940" y="142" width="22" height="2" fill="#9cdcfe" />
+      <rect x="936" y="146" width="4" height="2" fill="#cccccc" />
+      <rect x="932" y="150" width="4" height="2" fill="#cccccc" />
+      <rect x="932" y="158" width="32" height="2" fill="#d7ba7d" />
+      <rect x="936" y="162" width="28" height="2" fill="#9cdcfe" />
+      <rect x="936" y="166" width="38" height="2" fill="#9cdcfe" />
+      <rect x="936" y="170" width="22" height="2" fill="#9cdcfe" />
+      <rect x="932" y="174" width="4" height="2" fill="#cccccc" />
+      <rect x="932" y="182" width="40" height="2" fill="#d7ba7d" />
+      <rect x="936" y="186" width="18" height="2" fill="#9cdcfe" />
+      <rect x="936" y="192" width="44" height="2" fill="#c586c0" />
+      <rect x="940" y="196" width="34" height="2" fill="#9cdcfe" />
+      <rect x="940" y="200" width="32" height="2" fill="#9cdcfe" />
+      <rect x="936" y="204" width="4" height="2" fill="#cccccc" />
+      <rect x="932" y="208" width="4" height="2" fill="#cccccc" />
+    </g>
+    <rect x="926" y="71" width="62" height="118" fill="#797979" fill-opacity="0.14" />
+    <rect x="988" y="71" width="12" height="659" fill="#202020" />
+    <rect x="990" y="71" width="8" height="250" rx="4" fill="#797979" fill-opacity="0.35" />
+
+    <!-- status bar -->
+    <rect x="0" y="730" width="1000" height="22" fill="#181818" />
+    <rect x="0" y="730" width="1000" height="1" fill="#2b2b2b" />
+    <rect x="0" y="731" width="34" height="21" fill="#0078d4" />
+    <path d="M11 737 L7 741 L11 745 M23 737 L27 741 L23 745" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="48" y="738.5" width="44" height="5" rx="2.5" fill="#9d9d9d" />
+    <rect x="104" y="738.5" width="28" height="5" rx="2.5" fill="#9d9d9d" />
+    <rect x="740" y="738.5" width="58" height="5" rx="2.5" fill="#9d9d9d" />
+    <rect x="812" y="738.5" width="40" height="5" rx="2.5" fill="#9d9d9d" />
+    <rect x="866" y="738.5" width="34" height="5" rx="2.5" fill="#9d9d9d" />
+    <rect x="914" y="738.5" width="54" height="5" rx="2.5" fill="#9d9d9d" />
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="751" rx="11.5" fill="none" stroke="#3c3c3c" />
+</svg>
