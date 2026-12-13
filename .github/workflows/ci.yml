@@ -2,6 +2,9 @@ name: CI
 
 on:
   pull_request:
+    # labeled/unlabeled: adding or removing the visual-change label re-runs
+    # the checks, so the screenshot comparison skips or comes back at once.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -52,6 +55,9 @@ jobs:
 
   visual:
     name: Looks the same as snailbit.es
+    # A PR that's meant to change how pages look gets the visual-change label,
+    # and this check is skipped instead of failing. It always runs on main.
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'visual-change') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

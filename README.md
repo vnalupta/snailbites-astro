@@ -160,3 +160,5 @@ To find the post's text, the tests use `[data-prose]` on its container in `BlogB
 `tests/visual.spec.ts` loads each page on the reference site (`REFERENCE_URL`, default https://snailbit.es) and on this build, scrolls through so every reveal animation has run, takes full-page screenshots at 390, 768 and 1280 px wide, and fails if more than 0.5% of pixels differ. The CI run uploads the screenshots and diff images as the `visual-report` artifact.
 
 Until the domain moves to this site, the reference is the old Next.js site, so the test proves the port matches. After that, it compares each PR against what's live, so a dependency upgrade can't quietly change how the site looks. New pages need adding to `ROUTES` in the test once they're live.
+
+**Changing how pages look on purpose?** Add the `visual-change` label to the PR. The comparison is then skipped instead of failing, because it would only show the change you meant to make. Adding or removing the label re-runs the checks. The behaviour tests still run, and the comparison always runs on `main`, so after the PR deploys it's comparing against the new look.
