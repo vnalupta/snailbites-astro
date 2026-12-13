@@ -97,11 +97,13 @@ a {
 /**
  * Animations
  **/
+// The footer's drifting cloud, in its drawing's units (see gradient.css.ts):
+// 10vw to 15vw across and 22vh down at 1440 x 900.
 @keyframes moveHorizontal {
   from {
-    transform: translate(10vw, 22vh);
+    transform: translate(144px, 198px);
   }
   to {
-    transform: translate(15vw, 22vh);
+    transform: translate(216px, 198px);
   }
 }
