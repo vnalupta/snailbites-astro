@@ -10,7 +10,11 @@ import { COLOR } from "@/globals/tokens";
  * near stars), which is cheap to animate. Without motion they hold still.
  */
 
-/** Fills the opening screen, behind its words; the middle fades out so the title stays clear. */
+/**
+ * Fills the element it's placed in: on the opening screen, from the top down
+ * to the bottom of the words (the scroll cue). The words take up the lower
+ * part of it, so the area around them fades out and the title stays clear.
+ */
 export const sky = style({
   position: "absolute",
   inset: 0,
@@ -18,7 +22,7 @@ export const sky = style({
   height: "100%",
   pointerEvents: "none",
   color: COLOR.eggshell,
-  maskImage: "radial-gradient(ellipse 40% 30% at 50% 46%, transparent 45%, #000 100%)",
+  maskImage: "radial-gradient(ellipse 48% 52% at 50% 70%, transparent 55%, #000 100%)",
 });
 
 const twinkle = keyframes({

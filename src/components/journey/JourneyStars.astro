@@ -33,16 +33,16 @@ function random(seed: number) {
 const next = random(2016);
 
 /**
- * Scatter stars over the screen (x and y in %). More near the top, where the
- * screen is darkest, thinning out as it fades to blue. None in the very
- * middle: the title sits there and they'd be masked out anyway.
+ * Scatter stars over the sky (x and y in %): densest at the top, thinning
+ * out towards the bottom, which is the scroll cue on the opening screen.
+ * None where the words sit (the lower middle): they'd be masked out anyway.
  */
 function scatter(count: number, smallest: number, largest: number): Star[] {
   const stars: Star[] = [];
   while (stars.length < count) {
     const x = next() * 100;
-    const y = Math.pow(next(), 1.5) * 92;
-    if (Math.abs(x - 50) < 22 && Math.abs(y - 46) < 16) continue;
+    const y = Math.pow(next(), 1.3) * 97;
+    if (Math.abs(x - 50) < 24 && y > 30) continue;
     stars.push({ x, y, r: smallest + next() * (largest - smallest) });
   }
   return stars;
