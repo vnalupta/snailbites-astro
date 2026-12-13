@@ -235,19 +235,38 @@ export const term = style(termRule);
 globalStyle(`${prose} :not(pre) > code`, termRule);
 
 /*
- * Pictures in posts. Wrap an image in a figure with one or both of these
- * classes (leave blank lines around the image so Markdown still reads it):
+ * Pictures in posts are lifted off the page by a soft shadow, as in a
+ * lightbox. The shadow is a drop-shadow filter, so it follows a picture's
+ * visible shape: a rectangle for a photo or screenshot, the photos
+ * themselves in a collage with transparent gaps.
  *
- *   <figure class="raised framed">
+ * Icons are left plain: pictures floated beside a heading with an inline
+ * style, like the logos in Styleguide Driven Development:
+ *
+ *   <img src="/assets/blogs/styleguide-gulp-logo.svg" style="float: left; height: 65px; …">
+ *
+ * Diagrams with a transparent background can sit on a white card: wrap
+ * them in a figure with the framed class (blank lines around the image so
+ * Markdown still reads it):
+ *
+ *   <figure class="framed">
  *
  *   ![How the system fits together](/assets/blogs/design-api-flow.png)
  *
  *   </figure>
  *
- * - raised: lifted off the page by a soft shadow, as in a lightbox
- * - framed: on a white card with a light border; suits diagrams with a
- *   transparent background
+ * (`raised` is still accepted on a figure; it's what every picture gets.)
  */
+const PICTURE = `${prose} img:not([style*="float"])`;
+
+globalStyle(PICTURE, {
+  maxWidth: "100%",
+  height: "auto",
+  border: 0,
+  borderRadius: "6px",
+  filter: "drop-shadow(0 2px 2px rgb(0 0 0 / 0.2)) drop-shadow(0 14px 18px rgb(0 0 0 / 0.4))",
+});
+
 globalStyle(`${prose} figure:is(.raised, .framed)`, {
   margin: "2em 0 2.25em",
 });
@@ -259,15 +278,7 @@ globalStyle(`${prose} figure:is(.raised, .framed) > p`, {
 globalStyle(`${prose} figure:is(.raised, .framed) img`, {
   display: "block",
   boxSizing: "border-box",
-  maxWidth: "100%",
-  height: "auto",
   margin: 0,
-  border: 0,
-  borderRadius: "6px",
-});
-
-globalStyle(`${prose} figure.raised img`, {
-  boxShadow: "0 2px 4px rgb(0 0 0 / 0.2), 0 14px 36px rgb(0 0 0 / 0.4)",
 });
 
 globalStyle(`${prose} figure.framed img`, {

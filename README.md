@@ -60,18 +60,15 @@ Posts are set for reading (`src/components/prose.css.ts`): 18px text in the site
 | ` ```html ` … ` ``` ` | A small editor window: a dark panel under a title bar with window dots and the language (HTML, CSS, JS…), scrolling sideways instead of widening the page |
 | `` `buttons.scss` ``  | An inline technical term (file names, class names, commands) in monospace on a faint dark chip                                                            |
 
-To lift an image off the page, wrap it in a figure with one or both classes, with blank lines around the image so Markdown still reads it:
+Images in posts are lifted off the page by a soft shadow that follows their shape. Logos floated beside a heading (`<img … style="float: left; …">`, as in Styleguide Driven Development) are left plain. To put a diagram with a transparent background on a white card, wrap it in a figure, with blank lines around the image so Markdown still reads it:
 
 ```md
-<figure class="raised">
+<figure class="framed">
 
-![What the picture shows](/assets/blogs/picture.webp)
+![What the diagram shows](/assets/blogs/diagram.png)
 
 </figure>
 ```
-
-- `raised`: a soft lightbox shadow.
-- `framed`: a white card with a light border; suits diagrams with a transparent background. Combine them: `class="raised framed"`.
 
 To use them outside Markdown, import `quote`, `codeBlock` or `term` from `prose.css.ts`, or put `prose` on an element to style everything inside it. A quote's stacked layers need the element around it to have `isolation: isolate` (`prose` has it).
 
