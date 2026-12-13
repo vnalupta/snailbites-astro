@@ -8,12 +8,18 @@ interface Props {
    * looks as it always has.
    */
   drawn?: boolean;
+  /**
+   * When this part of the page scrolls into view, the moon rises in a small
+   * arc from the bottom right to its place, the top cloud eases in from the
+   * left and the bottom cloud from the right. Used on the homepage.
+   */
+  rising?: boolean;
 }
 
-const { drawn = false } = Astro.props;
+const { drawn = false, rising = false } = Astro.props;
 ---
 
-<section class={styles.container}>
+<section class={styles.container} data-rise={rising ? "" : undefined}>
   <svg
     viewBox="0 0 1440 380"
     xmlns="http://www.w3.org/2000/svg"
@@ -83,8 +89,26 @@ const { drawn = false } = Astro.props;
 </section>
 
 <script>
+  import { onFirstView } from "@/scripts/onFirstView";
+
   // The middle cloud drifts back and forth once the page has loaded
   // (the old site started it as soon as React mounted).
   const cloud = document.querySelector<SVGElement>("[data-drifting-cloud]");
   if (cloud) cloud.style.animation = "4500ms moveHorizontal infinite alternate";
+
+  // Rising (Gradient rising): hold the moon and clouds at their starting
+  // places, then let them move to their own once this part of the page is a
+  // quarter in view. Without this script they simply sit in their places.
+  const sky = document.querySelector<HTMLElement>("[data-rise]");
+  if (sky) {
+    sky.dataset.rise = "waiting";
+    onFirstView(
+      sky,
+      () =>
+        requestAnimationFrame(() => {
+          sky.dataset.rise = "risen";
+        }),
+      { threshold: 0.25 },
+    );
+  }
 </script>
