@@ -17,6 +17,8 @@ export const intro = style({
 });
 
 export const copy = style({
+  // above the stars (JourneyStars), which fill the screen behind it
+  position: "relative",
   display: "grid",
   justifyItems: "center",
   gap: "22px",

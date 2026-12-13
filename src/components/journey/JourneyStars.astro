@@ -1,0 +1,79 @@
+---
+/**
+ * A field of twinkling stars behind the journey's opening screen. Drawn
+ * once, when the site builds: a small inline SVG of circles, with no script
+ * and no extra file to download.
+ *
+ * Three layers give a sense of depth: far stars are tiny, dim and solid;
+ * middle and near stars are larger and brighter, with a soft glow (one shared
+ * radial gradient, not a filter). Positions are percentages, so the field
+ * fills any screen shape and the circles stay round. The middle, where the
+ * title and Begin sit, is kept clear (see journeyStars.css.ts).
+ *
+ *   <JourneyStars />   inside a positioned element; it fills it
+ */
+import * as styles from "@/components/journey/journeyStars.css";
+
+interface Star {
+  x: number;
+  y: number;
+  r: number;
+}
+
+/** A small seeded random number generator, so every build draws the same sky. */
+function random(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const next = random(2016);
+
+/**
+ * Scatter stars over the screen (x and y in %). More near the top, where the
+ * screen is darkest, thinning out as it fades to blue. None in the very
+ * middle: the title sits there and they'd be masked out anyway.
+ */
+function scatter(count: number, smallest: number, largest: number): Star[] {
+  const stars: Star[] = [];
+  while (stars.length < count) {
+    const x = next() * 100;
+    const y = Math.pow(next(), 1.5) * 92;
+    if (Math.abs(x - 50) < 22 && Math.abs(y - 46) < 16) continue;
+    stars.push({ x, y, r: smallest + next() * (largest - smallest) });
+  }
+  return stars;
+}
+
+const layers = [
+  // Far: tiny solid dots. Radii in px.
+  { className: styles.far, fill: "currentColor", stars: scatter(46, 0.7, 1.3) },
+  // Middle and near: drawn larger, filled with the glow, whose bright core is
+  // about a third of the circle, so the visible star is that size.
+  { className: styles.middle, fill: "url(#journey-star)", stars: scatter(18, 4, 5.5) },
+  { className: styles.near, fill: "url(#journey-star)", stars: scatter(6, 7, 9) },
+];
+
+const round = (n: number) => Math.round(n * 10) / 10;
+---
+
+<svg class={styles.sky} aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="journey-star">
+      <stop offset="0" stop-color="#fff"></stop>
+      <stop offset="0.28" stop-color="#fff" stop-opacity="0.95"></stop>
+      <stop offset="0.45" stop-color="#d8d8d8" stop-opacity="0.3"></stop>
+      <stop offset="1" stop-color="#d8d8d8" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  {layers.map((layer) => (
+    <g class={layer.className} fill={layer.fill}>
+      {layer.stars.map((star) => (
+        <circle cx={`${round(star.x)}%`} cy={`${round(star.y)}%`} r={round(star.r)} />
+      ))}
+    </g>
+  ))}
+</svg>
