@@ -1,12 +1,17 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Visual comparison: every page in tests/visual.spec.ts is screenshotted on
- * REFERENCE_URL (the live site by default) and on this build, at three
- * widths, and the two are compared pixel by pixel.
+ * Two kinds of test share this setup, each run at three widths (phone,
+ * tablet, desktop) against this build:
  *
- *   npm run build && npm run test:visual
- *   REFERENCE_URL=http://localhost:3000 npm run test:visual   # compare against another copy
+ * - tests/behaviour/: how the site's shared styles behave, checked rule by
+ *   rule (blog post reading styles, footer clouds). Runs on every PR.
+ *     npm run build && npm test
+ *
+ * - tests/visual.spec.ts: every page screenshotted on REFERENCE_URL (the
+ *   live site by default) and on this build, compared pixel by pixel.
+ *     npm run build && npm run test:visual
+ *     REFERENCE_URL=http://localhost:3000 npm run test:visual   # compare against another copy
  */
 const PORT = 4321;
 

@@ -27,16 +27,17 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
-| Command                    | What it does                                                                           |
-| -------------------------- | -------------------------------------------------------------------------------------- |
-| `npm run new:post "Title"` | Starts a new blog post (see below)                                                     |
-| `npm run build`            | Builds the static site into `dist/`                                                    |
-| `npm run preview`          | Serves `dist/` locally                                                                 |
-| `npm run check`            | Type-checks `.astro` and `.ts` files                                                   |
-| `npm run lint`             | ESLint                                                                                 |
-| `npm run format`           | Prettier, writing fixes                                                                |
-| `npm run test:visual`      | Compares the build against the live site (run `npm run build` first)                   |
-| `npm run deploy`           | Builds and deploys to Cloudflare from your machine (normally Workers Builds does this) |
+| Command                    | What it does                                                                                         |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm run new:post "Title"` | Starts a new blog post (see below)                                                                   |
+| `npm run build`            | Builds the static site into `dist/`                                                                  |
+| `npm run preview`          | Serves `dist/` locally                                                                               |
+| `npm run check`            | Type-checks `.astro` and `.ts` files                                                                 |
+| `npm run lint`             | ESLint                                                                                               |
+| `npm run format`           | Prettier, writing fixes                                                                              |
+| `npm test`                 | Checks the shared styles behave: blog post reading styles, footer clouds (run `npm run build` first) |
+| `npm run test:visual`      | Compares the build against the live site (run `npm run build` first)                                 |
+| `npm run deploy`           | Builds and deploys to Cloudflare from your machine (normally Workers Builds does this)               |
 
 ## Writing
 
@@ -131,6 +132,28 @@ Cloudflare Workers Builds is connected to this repo:
 - **Any other branch:** builds a preview. The preview URL is posted as a comment on the PR.
 
 `wrangler.jsonc` tells Cloudflare to serve `dist/` as static files and to use `404.html` for unknown URLs. There is no Worker code.
+
+## The behaviour tests
+
+`tests/behaviour/` checks the styles shared across pages, rule by rule, against this build at 390, 768 and 1280 px wide. CI runs them on every PR as "Shared styles behave".
+
+- **`prose.spec.ts`**, on every published post (read from `src/content/blog/`, so new posts are covered without adding them anywhere):
+  - **Fits the screen:** the page doesn't scroll sideways, and nothing sticks out of the post's column.
+  - **Reading type:**
+    - 18 px text (17 px on phones) in the light Poppins;
+    - line height of at least 1.5;
+    - 45–80 characters a line (at least 28 on phones).
+  - **Quotes** are dark cards, and their circle and panel can be seen behind them.
+  - **Code blocks:**
+    - they have the title bar;
+    - their label matches the fence's language;
+    - they scroll sideways;
+    - they don't share the quote's colour.
+  - **Inline terms** are monospace chips.
+  - **Pictures:** every picture loads and has the shadow. Logos floated beside headings stay plain and beside their heading, and `framed` pictures sit on the white card.
+- **`footer.spec.ts`:** on `/`, a post and `/journey`, the footer's clouds sit in the same place in the drawing at every window size as at 1440 × 900, including 1728 × 1117, 1920 × 1080 and 1024 × 1366, and stay on screen.
+
+To find the post's text, the tests use `[data-prose]` on its container in `BlogBody.astro`, so they don't depend on generated class names.
 
 ## The visual test
 

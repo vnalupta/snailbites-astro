@@ -28,6 +28,28 @@ jobs:
       - run: npm run check
       - run: npm run build
 
+  behaviour:
+    name: Shared styles behave
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Blog post reading styles and footer clouds, at 3 widths
+        run: npm test
+      - name: Upload the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: behaviour-report
+          path: playwright-report/
+          retention-days: 14
+
   visual:
     name: Looks the same as snailbit.es
     runs-on: ubuntu-latest
