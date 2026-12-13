@@ -40,6 +40,51 @@ export const sun = style({
 });
 
 /*
+ * Rising (Gradient rising, on the homepage). While data-rise="waiting" the
+ * moon and two clouds sit at their starting places; the script sets "risen"
+ * when this part of the page comes into view, and they move to their own.
+ *
+ * - The moon starts at right 1vw, top -4vh: further right by 12vh - 1vw and
+ *   lower by 5vh. It moves across at a steady pace while rising quickly at
+ *   first and then easing off, so its path is a small arc. The across part
+ *   moves the sun's box; the up part moves the drawing inside it.
+ * - The top cloud eases in from 100px to the left, the bottom one from 50px
+ *   to the right, fading in as they come (100px in the drawing's units, so
+ *   100px at 1440 wide).
+ *
+ * The transitions only apply on the way to "risen", so moving them to their
+ * starting places is instant. With reduced motion they're never held back:
+ * they just sit in place.
+ */
+const RISE = "2.8s";
+const DRIFT_IN = "1.8s";
+
+globalStyle(`[data-rise="risen"] ${sun}`, {
+  transition: `transform ${RISE} linear`,
+});
+globalStyle(`[data-rise="risen"] ${sun} > svg`, {
+  transition: `transform ${RISE} cubic-bezier(0.2, 0.7, 0.3, 1)`,
+});
+globalStyle(`[data-rise="risen"] :is(${cloud1}, ${cloud3})`, {
+  transition: `transform ${DRIFT_IN} ease-out, opacity ${DRIFT_IN} ease-out`,
+});
+
+const waiting = (rule: Parameters<typeof globalStyle>[1]) => ({
+  "@media": { "(prefers-reduced-motion: no-preference)": rule },
+});
+
+globalStyle(`[data-rise="waiting"] ${sun}`, waiting({ transform: "translateX(calc(12vh - 1vw))" }));
+globalStyle(`[data-rise="waiting"] ${sun} > svg`, waiting({ transform: "translateY(5vh)" }));
+globalStyle(
+  `[data-rise="waiting"] ${cloud1}`,
+  waiting({ transform: "translate(404px, 144px)", opacity: 0 }),
+);
+globalStyle(
+  `[data-rise="waiting"] ${cloud3}`,
+  waiting({ transform: "translate(1115.6px, 207px)", opacity: 0 }),
+);
+
+/*
  * The drawn sun (Gradient drawn): an outline traces itself clockwise from the
  * top, then the sun fills in. A script adds data-lit to the sun to play it.
  *
