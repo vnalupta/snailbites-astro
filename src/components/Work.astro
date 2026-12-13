@@ -5,6 +5,7 @@ import { COLOR } from "@/globals/tokens";
 import * as styles from "@/components/work.css";
 import { projects } from "@/data/projects";
 import imac from "@/assets/screenshots/work-imac.png";
+import phone from "@/assets/devices/phone-landscape.svg?url";
 
 const screenshots = import.meta.glob<{ default: ImageMetadata }>("/src/assets/screenshots/*.png", {
   eager: true,
@@ -45,24 +46,26 @@ const first = projects[0]!;
       </aside>
       <div
         class={styles.projectWrapper}
-        style={`background: url(${imac.src}) no-repeat 0 0`}
+        style={`--work-imac: url(${imac.src}); --work-phone: url("${phone}")`}
         data-work-figure
       >
         <figure class={styles.project}>
-          <div class={styles.screenshotWrapper} style="opacity: 0" data-work-screenshots>
-            {projects.map((shot) => (
-              <Image
-                class={styles.screenshot}
-                src={screenshotFor(shot.shortname)}
-                width={580}
-                height={333}
-                densities={[1, 2]}
-                alt={shot.caption}
-                loading={shot.shortname === first.shortname ? "eager" : "lazy"}
-                style={`z-index: ${shot.shortname === first.shortname ? 10 : -1}`}
-                data-screenshot={shot.shortname}
-              />
-            ))}
+          <div class={styles.screen}>
+            <div class={styles.screenshotWrapper} style="opacity: 0" data-work-screenshots>
+              {projects.map((shot) => (
+                <Image
+                  class={styles.screenshot}
+                  src={screenshotFor(shot.shortname)}
+                  width={580}
+                  height={333}
+                  densities={[1, 2]}
+                  alt={shot.caption}
+                  loading={shot.shortname === first.shortname ? "eager" : "lazy"}
+                  style={`z-index: ${shot.shortname === first.shortname ? 10 : -1}`}
+                  data-screenshot={shot.shortname}
+                />
+              ))}
+            </div>
           </div>
 
           {projects.map((item) => (

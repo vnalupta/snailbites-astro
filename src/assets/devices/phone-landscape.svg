@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 953 472" width="953" height="472">
+  <!--
+    The phone from phone.svg, turned on its side (top to the left), for
+    landscape screenshots. The screen is the opening at x 20, y 26,
+    913.13 x 420 with corners of radius 54; the camera island sits on the
+    left edge and is drawn over the picture in work.css.ts. work.css.ts
+    places the picture, so keep the two in step if you change it.
+  -->
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9cbd0" />
+      <stop offset="0.5" stop-color="#8d8f95" />
+      <stop offset="1" stop-color="#b3b5ba" />
+    </linearGradient>
+  </defs>
+
+  <!-- the portrait drawing, rotated a quarter turn anticlockwise -->
+  <g transform="translate(0 472) rotate(-90)">
+    <g fill="#8d8f95">
+      <rect x="2" y="170" width="6" height="36" rx="2" />
+      <rect x="2" y="238" width="6" height="62" rx="2" />
+      <rect x="2" y="314" width="6" height="62" rx="2" />
+      <rect x="464" y="276" width="6" height="96" rx="2" />
+    </g>
+    <rect x="6" y="0" width="460" height="953" rx="74" fill="url(#frame)" />
+    <rect x="10" y="4" width="452" height="945" rx="70" fill="#0a0a0b" />
+    <rect x="26" y="20" width="420" height="913.13" rx="54" fill="#1b1c20" />
+  </g>
+</svg>
