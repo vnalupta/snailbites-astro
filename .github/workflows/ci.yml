@@ -2,6 +2,9 @@ name: CI
 
 on:
   pull_request:
+    # labeled/unlabeled: adding or removing the visual-change label re-runs
+    # the checks, so the screenshot comparison skips or comes back at once.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -28,8 +31,33 @@ jobs:
       - run: npm run check
       - run: npm run build
 
+  behaviour:
+    name: Shared styles behave
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Blog post reading styles and footer clouds, at 3 widths
+        run: npm test
+      - name: Upload the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: behaviour-report
+          path: playwright-report/
+          retention-days: 14
+
   visual:
     name: Looks the same as snailbit.es
+    # A PR that's meant to change how pages look gets the visual-change label,
+    # and this check is skipped instead of failing. It always runs on main.
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'visual-change') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

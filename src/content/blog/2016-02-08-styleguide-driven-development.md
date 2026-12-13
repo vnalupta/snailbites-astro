@@ -44,7 +44,7 @@ Building on the scaffolding from Yeoman, we now had the seed of an application t
 
 Now, whenever a build of GrubHub or Seamless was done, it would automatically get the latest version of our style guide from the git remote repo, and copy it into the codebase. From there, the Grunt build had a job that would copy the output of that repo into a folder for consumption.
 
-<!-- <img src="https://cdn.worldvectorlogo.com/logos/gulp.svg" style="float: left; height: 100px; padding: 0 10px 10px 0;"> -->
+<img src="/assets/blogs/styleguide-gulp-logo.svg" style="float: left; height: 65px; padding: 0 10px 10px 0; border: 0 none;">
 
 ### Gulp
 

@@ -27,16 +27,17 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
-| Command                    | What it does                                                                           |
-| -------------------------- | -------------------------------------------------------------------------------------- |
-| `npm run new:post "Title"` | Starts a new blog post (see below)                                                     |
-| `npm run build`            | Builds the static site into `dist/`                                                    |
-| `npm run preview`          | Serves `dist/` locally                                                                 |
-| `npm run check`            | Type-checks `.astro` and `.ts` files                                                   |
-| `npm run lint`             | ESLint                                                                                 |
-| `npm run format`           | Prettier, writing fixes                                                                |
-| `npm run test:visual`      | Compares the build against the live site (run `npm run build` first)                   |
-| `npm run deploy`           | Builds and deploys to Cloudflare from your machine (normally Workers Builds does this) |
+| Command                    | What it does                                                                                         |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm run new:post "Title"` | Starts a new blog post (see below)                                                                   |
+| `npm run build`            | Builds the static site into `dist/`                                                                  |
+| `npm run preview`          | Serves `dist/` locally                                                                               |
+| `npm run check`            | Type-checks `.astro` and `.ts` files                                                                 |
+| `npm run lint`             | ESLint                                                                                               |
+| `npm run format`           | Prettier, writing fixes                                                                              |
+| `npm test`                 | Checks the shared styles behave: blog post reading styles, footer clouds (run `npm run build` first) |
+| `npm run test:visual`      | Compares the build against the live site (run `npm run build` first)                                 |
+| `npm run deploy`           | Builds and deploys to Cloudflare from your machine (normally Workers Builds does this)               |
 
 ## Writing
 
@@ -51,6 +52,26 @@ This creates `src/content/blog/YYYY-MM-DD-my-post-title.md` with the front matte
 Front matter is checked when the site builds (see `src/content.config.ts`), so a missing title or a malformed date fails the build instead of breaking the page. Use `.mdx` instead of `.md` to include components in a post.
 
 Prettier leaves `src/content/blog/` alone, so posts stay exactly as written.
+
+Posts are set for reading (`src/components/prose.css.ts`): 18px text in the site's light Poppins, about 70 characters a line, 1.7 line height. Plain Markdown gets the house styles:
+
+| Write                 | You get                                                                                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `> A quote`           | A dark card with a plum circle and a neon-to-teal panel stacked behind it, like the art in the bio                                                        |
+| ` ```html ` … ` ``` ` | A small editor window: a dark panel under a title bar with window dots and the language (HTML, CSS, JS…), scrolling sideways instead of widening the page |
+| `` `buttons.scss` ``  | An inline technical term (file names, class names, commands) in monospace on a faint dark chip                                                            |
+
+Images in posts are lifted off the page by a soft shadow that follows their shape. Logos floated beside a heading (`<img … style="float: left; …">`, as in Styleguide Driven Development) are left plain. To put a diagram with a transparent background on a white card, wrap it in a figure, with blank lines around the image so Markdown still reads it:
+
+```md
+<figure class="framed">
+
+![What the diagram shows](/assets/blogs/diagram.png)
+
+</figure>
+```
+
+To use them outside Markdown, import `quote`, `codeBlock` or `term` from `prose.css.ts`, or put `prose` on an element to style everything inside it. A quote's stacked layers need the element around it to have `isolation: isolate` (`prose` has it).
 
 ### A page
 
@@ -112,8 +133,32 @@ Cloudflare Workers Builds is connected to this repo:
 
 `wrangler.jsonc` tells Cloudflare to serve `dist/` as static files and to use `404.html` for unknown URLs. There is no Worker code.
 
+## The behaviour tests
+
+`tests/behaviour/` checks the styles shared across pages, rule by rule, against this build at 390, 768 and 1280 px wide. CI runs them on every PR as "Shared styles behave".
+
+- **`prose.spec.ts`**, on every published post (read from `src/content/blog/`, so new posts are covered without adding them anywhere):
+  - **Fits the screen:** the page doesn't scroll sideways, and nothing sticks out of the post's column.
+  - **Reading type:**
+    - 18 px text (17 px on phones) in the light Poppins;
+    - line height of at least 1.5;
+    - 45–80 characters a line (at least 28 on phones).
+  - **Quotes** are dark cards, and their circle and panel can be seen behind them.
+  - **Code blocks:**
+    - they have the title bar;
+    - their label matches the fence's language;
+    - they scroll sideways;
+    - they don't share the quote's colour.
+  - **Inline terms** are monospace chips.
+  - **Pictures:** every picture loads and has the shadow. Logos floated beside headings stay plain and beside their heading, and `framed` pictures sit on the white card.
+- **`footer.spec.ts`:** on `/`, a post and `/journey`, the footer's clouds sit in the same place in the drawing at every window size as at 1440 × 900, including 1728 × 1117, 1920 × 1080 and 1024 × 1366, and stay on screen.
+
+To find the post's text, the tests use `[data-prose]` on its container in `BlogBody.astro`, so they don't depend on generated class names.
+
 ## The visual test
 
 `tests/visual.spec.ts` loads each page on the reference site (`REFERENCE_URL`, default https://snailbit.es) and on this build, scrolls through so every reveal animation has run, takes full-page screenshots at 390, 768 and 1280 px wide, and fails if more than 0.5% of pixels differ. The CI run uploads the screenshots and diff images as the `visual-report` artifact.
 
 Until the domain moves to this site, the reference is the old Next.js site, so the test proves the port matches. After that, it compares each PR against what's live, so a dependency upgrade can't quietly change how the site looks. New pages need adding to `ROUTES` in the test once they're live.
+
+**Changing how pages look on purpose?** Add the `visual-change` label to the PR. The comparison is then skipped instead of failing, because it would only show the change you meant to make. Adding or removing the label re-runs the checks. The behaviour tests still run, and the comparison always runs on `main`, so after the PR deploys it's comparing against the new look.

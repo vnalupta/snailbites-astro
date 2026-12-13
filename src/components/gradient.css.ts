@@ -6,18 +6,28 @@ export const container = style({
   background: "linear-gradient(180deg,rgba(48, 74, 129, 1) 0%, rgba(79, 28, 72, 1) 100%)",
 });
 
+/*
+ * The clouds are placed in the drawing's own units (its viewBox is 1440 x 380),
+ * so they stay put against the mountains as the drawing scales with the page.
+ * They used to be placed in vw and vh, but inside an SVG a CSS length counts
+ * as that many of the drawing's units, so the offsets were scaled a second
+ * time: right only in a window 1440px wide and 900px tall, and the right
+ * cloud ran off the edge of wider screens. These are the positions they had
+ * at 1440 x 900 (e.g. 74vw = 1065.6, 23vh = 207). The drifting cloud's
+ * keyframes (moveHorizontal, globals/styles.scss) use the same units.
+ */
 export const cloud1 = style({
-  transform: "translate(35vw, 16vh)",
+  transform: "translate(504px, 144px)",
   opacity: 0.1,
 });
 
 export const cloud2 = style({
   opacity: 0.25,
-  transform: "translate(1vw, 20vh)",
+  transform: "translate(14.4px, 180px)",
 });
 
 export const cloud3 = style({
-  transform: "translate(74vw, 23vh)",
+  transform: "translate(1065.6px, 207px)",
   opacity: 0.1,
 });
 
