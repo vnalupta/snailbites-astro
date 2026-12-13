@@ -54,11 +54,24 @@ Prettier leaves `src/content/blog/` alone, so posts stay exactly as written.
 
 Posts are set for reading (`src/components/prose.css.ts`): 18px text in the site's light Poppins, about 70 characters a line, 1.7 line height. Plain Markdown gets the house styles:
 
-| Write                 | You get                                                                                            |
-| --------------------- | -------------------------------------------------------------------------------------------------- |
-| `> A quote`           | A dark card with a plum circle and a neon-to-teal panel stacked behind it, like the art in the bio |
-| ` ```html ` … ` ``` ` | A dark code panel in a monospace font that scrolls sideways instead of widening the page           |
-| `` `buttons.scss` ``  | An inline technical term (file names, class names, commands) in monospace on a faint dark chip     |
+| Write                 | You get                                                                                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `> A quote`           | A dark card with a plum circle and a neon-to-teal panel stacked behind it, like the art in the bio                                                        |
+| ` ```html ` … ` ``` ` | A small editor window: a dark panel under a title bar with window dots and the language (HTML, CSS, JS…), scrolling sideways instead of widening the page |
+| `` `buttons.scss` ``  | An inline technical term (file names, class names, commands) in monospace on a faint dark chip                                                            |
+
+To lift an image off the page, wrap it in a figure with one or both classes, with blank lines around the image so Markdown still reads it:
+
+```md
+<figure class="raised">
+
+![What the picture shows](/assets/blogs/picture.webp)
+
+</figure>
+```
+
+- `raised`: a soft lightbox shadow.
+- `framed`: a white card with a light border; suits diagrams with a transparent background. Combine them: `class="raised framed"`.
 
 To use them outside Markdown, import `quote`, `codeBlock` or `term` from `prose.css.ts`, or put `prose` on an element to style everything inside it. A quote's stacked layers need the element around it to have `isolation: isolate` (`prose` has it).
 

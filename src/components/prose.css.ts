@@ -137,17 +137,20 @@ globalStyle(`${quote} p, ${prose} blockquote p`, quoteText);
 globalStyle(`${quote} p + p, ${prose} blockquote p + p`, { marginTop: "0.75em" });
 
 /*
- * Code blocks: a dark panel like the code editor on the journey page,
- * in a monospace font, scrolling sideways rather than wrapping or widening
- * the page.
+ * Code blocks: a small editor window, like the code editor on the journey
+ * page: a darker panel under a title bar with window dots and the code's
+ * language (from the fence, ```html). Set apart from quotes, which are a
+ * lighter card with a bright border and colour behind it. Long lines scroll
+ * sideways rather than wrapping or widening the page.
  */
 const codeBlockRule: StyleRule = {
+  position: "relative",
   margin: "0 0 1.5em",
-  padding: "1em 1.25em",
+  padding: "2.9em 1.25em 1.1em",
   overflowX: "auto",
-  background: COLOR.sesame,
-  border: "1px solid rgb(216 216 216 / 0.15)",
-  borderRadius: "8px",
+  background: "#16171b",
+  border: "1px solid rgb(255 255 255 / 0.08)",
+  borderRadius: "10px",
   color: COLOR.eggshell,
   fontFamily: MONO,
   fontSize: "0.85em",
@@ -155,9 +158,57 @@ const codeBlockRule: StyleRule = {
   tabSize: 2,
 };
 
-export const codeBlock = style(codeBlockRule);
+// The title bar, with three window dots at its left.
+const codeBlockBar: StyleRule = {
+  content: '""',
+  position: "absolute",
+  top: 0,
+  left: 0,
+  right: 0,
+  height: "2em",
+  background: [
+    "radial-gradient(circle at 1.1em 50%, #ff5f57 0.28em, transparent 0.31em)",
+    "radial-gradient(circle at 2em 50%, #febc2e 0.28em, transparent 0.31em)",
+    "radial-gradient(circle at 2.9em 50%, #28c840 0.28em, transparent 0.31em)",
+    "#25262c",
+  ].join(", "),
+  borderBottom: "1px solid rgb(255 255 255 / 0.06)",
+};
+
+// The language, at the title bar's right.
+const codeBlockLanguage: StyleRule = {
+  position: "absolute",
+  top: 0,
+  right: "1.1em",
+  lineHeight: "2.35em",
+  fontSize: "0.85em",
+  letterSpacing: "0.08em",
+  color: "#9d9d9d",
+};
+
+const LANGUAGES: Record<string, string> = {
+  html: "HTML",
+  css: "CSS",
+  scss: "SCSS",
+  js: "JS",
+  ts: "TS",
+  jsx: "JSX",
+  tsx: "TSX",
+  json: "JSON",
+  bash: "BASH",
+  sh: "SHELL",
+};
+
+export const codeBlock = style({ ...codeBlockRule, "::before": codeBlockBar });
 
 globalStyle(`${prose} pre`, codeBlockRule);
+globalStyle(`${prose} pre::before`, codeBlockBar);
+for (const [fence, label] of Object.entries(LANGUAGES)) {
+  globalStyle(`${prose} pre:has(> code.language-${fence})::after`, {
+    ...codeBlockLanguage,
+    content: `"${label}"`,
+  });
+}
 globalStyle(`${codeBlock} code, ${prose} pre code`, {
   padding: 0,
   background: "none",
@@ -182,3 +233,45 @@ const termRule: StyleRule = {
 export const term = style(termRule);
 
 globalStyle(`${prose} :not(pre) > code`, termRule);
+
+/*
+ * Pictures in posts. Wrap an image in a figure with one or both of these
+ * classes (leave blank lines around the image so Markdown still reads it):
+ *
+ *   <figure class="raised framed">
+ *
+ *   ![How the system fits together](/assets/blogs/design-api-flow.png)
+ *
+ *   </figure>
+ *
+ * - raised: lifted off the page by a soft shadow, as in a lightbox
+ * - framed: on a white card with a light border; suits diagrams with a
+ *   transparent background
+ */
+globalStyle(`${prose} figure:is(.raised, .framed)`, {
+  margin: "2em 0 2.25em",
+});
+
+globalStyle(`${prose} figure:is(.raised, .framed) > p`, {
+  margin: 0,
+});
+
+globalStyle(`${prose} figure:is(.raised, .framed) img`, {
+  display: "block",
+  boxSizing: "border-box",
+  maxWidth: "100%",
+  height: "auto",
+  margin: 0,
+  border: 0,
+  borderRadius: "6px",
+});
+
+globalStyle(`${prose} figure.raised img`, {
+  boxShadow: "0 2px 4px rgb(0 0 0 / 0.2), 0 14px 36px rgb(0 0 0 / 0.4)",
+});
+
+globalStyle(`${prose} figure.framed img`, {
+  padding: "1em",
+  background: "#ffffff",
+  border: `2px solid ${COLOR.eggshell}`,
+});
