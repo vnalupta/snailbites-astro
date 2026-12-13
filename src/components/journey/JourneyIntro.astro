@@ -7,6 +7,7 @@
  */
 import * as styles from "@/components/journey/journeyIntro.css";
 import { base } from "@/components/button.css";
+import JourneyStars from "@/components/journey/JourneyStars.astro";
 
 interface Props {
   /** Small label above the title */
@@ -17,6 +18,9 @@ const { kicker } = Astro.props;
 ---
 
 <section class={styles.intro} data-journey-intro>
+  <div class={styles.sky}>
+    <JourneyStars />
+  </div>
   <div class={styles.copy} data-journey-intro-copy>
     {kicker && <p class={styles.kicker}>{kicker}</p>}
     <h1 class={styles.title}>

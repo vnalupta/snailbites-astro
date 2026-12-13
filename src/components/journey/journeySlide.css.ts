@@ -8,7 +8,7 @@ const slideBase = style({
   boxSizing: "border-box",
   position: "relative",
   zIndex: 2,
-  minHeight: "100svh",
+  minHeight: "90svh",
   display: "flex",
   alignItems: "center",
   padding: `120px calc(${RAIL_WIDTH} + 4vw) 120px 6vw`,
