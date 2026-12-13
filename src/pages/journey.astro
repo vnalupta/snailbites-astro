@@ -13,6 +13,11 @@ import JourneyLine from "@/components/journey/JourneyLine.astro";
 import JourneyRail from "@/components/journey/JourneyRail.astro";
 import JourneyImage from "@/components/journey/JourneyImage.astro";
 import tgoodman from "@/assets/screenshots/tgoodman.png";
+import dls from "@/assets/screenshots/dls.png";
+// Backstage's service catalog, from Backstage's own docs (Apache License 2.0):
+// github.com/backstage/backstage/blob/master/docs/assets/software-catalog/software-catalog-home.png
+import backstage from "@/assets/screenshots/backstage.png";
+import paypal from "@/assets/screenshots/journey-paypal-pds.png";
 import * as styles from "@/components/journey/journey.css";
 ---
 
@@ -62,6 +67,11 @@ import * as styles from "@/components/journey/journey.css";
         consistency, and more efficient delivery through streamlined delivery and communication.
       </p>
       <p>For my talk on this year long effort, I won an award.</p>
+      <JourneyImage
+        frame="browser"
+        src={dls}
+        alt="Grubhub's design language system: its documentation for buttons"
+      />
       <p>
         <a href="/blog/styleguide-driven-development">Styleguide Driven Development &rarr;</a>
       </p>
@@ -76,6 +86,11 @@ import * as styles from "@/components/journey/journey.css";
         From this experience I learned how to create and measure impact of internal platform
         systems.
       </p>
+      <JourneyImage
+        frame="browser"
+        src={backstage}
+        alt="Backstage, Spotify's developer portal, showing its service catalog"
+      />
       <p>
         <a href="/blog/design-apis">Design APIs &rarr;</a>
       </p>
@@ -83,6 +98,11 @@ import * as styles from "@/components/journey/journey.css";
 
     <JourneySlide side="left" kicker="October 2019" title="The PayPal Design Systems Team">
       <p>I served over 3000 internal customers as a manager of the PayPal Design Systems team.</p>
+      <JourneyImage
+        frame="phone"
+        src={paypal}
+        alt="The PayPal app's Send screen, with a $100 amount and a keypad"
+      />
       <p>
         <a href="/blog/redesign">Redesign &rarr;</a>
       </p>
