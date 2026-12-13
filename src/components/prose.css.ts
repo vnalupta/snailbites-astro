@@ -48,22 +48,10 @@ globalStyle(`${prose} :where(h2, h3, h4)`, {
   margin: "1.75em 0 0.6em",
 });
 
-// A picture floated beside a code block (as in Design APIs): text after the
-// block starts below the picture, and on phones the picture sits above the
-// block instead of squeezing it. The float is set inline in the post, so it
-// takes !important to undo.
+// A picture floated beside a code block: text after the block starts
+// below the picture.
 globalStyle(`${prose} pre + *`, {
   clear: "both",
-});
-
-globalStyle(`${prose} img[style*="float"]`, {
-  "@media": {
-    "screen and (max-width: 540px)": {
-      float: "none !important" as "none",
-      display: "block",
-      marginBottom: "1em",
-    },
-  },
 });
 
 /*
