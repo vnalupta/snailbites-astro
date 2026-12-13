@@ -52,7 +52,7 @@ Front matter is checked when the site builds (see `src/content.config.ts`), so a
 
 Prettier leaves `src/content/blog/` alone, so posts stay exactly as written.
 
-Posts are set for reading (`src/components/prose.css.ts`): 18px regular-weight text, about 70 characters a line, 1.7 line height. Plain Markdown gets the house styles:
+Posts are set for reading (`src/components/prose.css.ts`): 18px text in the site's light Poppins, about 70 characters a line, 1.7 line height. Plain Markdown gets the house styles:
 
 | Write                 | You get                                                                                            |
 | --------------------- | -------------------------------------------------------------------------------------------------- |

@@ -9,8 +9,8 @@ import { COLOR } from "@/globals/tokens";
  * term) for use outside Markdown, e.g. <blockquote class={quote}>.
  *
  * The reading sizes follow common guidance for body text:
- * - 18px text (16-20px is typical for long reads), 17px on phones
- * - regular weight (400): the site's light 300 is too thin at reading sizes
+ * - 18px text (16-20px is typical for long reads), 17px on phones, in the
+ *   site's light Poppins (300)
  * - about 70 characters a line (45-75 is comfortable; WCAG 1.4.8 says no
  *   more than 80)
  * - 1.7 line height (WCAG 1.4.12 asks that text work at 1.5 or more)
@@ -32,11 +32,8 @@ export const prose = style({
   },
 });
 
-// "Poppins Text" is Poppins at 400 under its own name (globals/fonts.css).
 globalStyle(`${prose} :where(p, li)`, {
-  fontFamily: `"Poppins Text", "Poppins", "Poppins Fallback"`,
   fontSize: "1em",
-  fontWeight: 400,
 });
 
 globalStyle(`${prose} :where(p, ul, ol)`, {
