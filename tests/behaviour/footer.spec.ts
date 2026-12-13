@@ -131,10 +131,10 @@ test.describe("the homepage's rising moon", () => {
     for (let i = 0; i < 20; i++) {
       const now = await pose(page);
       path.push({ x: now.moonRightGap, y: now.moonTop });
-      await page.waitForTimeout(150);
+      await page.waitForTimeout(80);
     }
     await expect.poll(async () => (await pose(page)).state).toBe("risen");
-    await page.waitForTimeout(3_000); // the rise takes 2.8s
+    await page.waitForTimeout(1_800); // the rise takes 1.5s
 
     const end = await pose(page);
     expect(end.moonRightGap).toBeCloseTo(12 * end.vh, 0); // right: 12vh

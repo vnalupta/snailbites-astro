@@ -56,8 +56,8 @@ export const sun = style({
  * starting places is instant. With reduced motion they're never held back:
  * they just sit in place.
  */
-const RISE = "2.8s";
-const DRIFT_IN = "1.8s";
+const RISE = "1.5s";
+const DRIFT_IN = "1.5s";
 
 globalStyle(`[data-rise="risen"] ${sun}`, {
   transition: `transform ${RISE} linear`,
