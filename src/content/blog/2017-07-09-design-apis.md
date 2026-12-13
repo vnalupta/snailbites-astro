@@ -18,15 +18,13 @@ API development has typically been used to describe Java or backend programming.
 
 Our Design API is super simple, as are most front end style guides. We expose bundles of CSS styles that you can import into your application for consumption.
 
-Let's take a closer look. I want to rapidly prototype a new page. To do that I need a heading and a button. I'll import buttons.scss and typography.scss. When I create my own software I will write:
+Let's take a closer look. I want to rapidly prototype a new page. To do that I need a heading and a button. I'll import `buttons.scss` and `typography.scss`. When I create my own software I will write:
 
 <img src="/assets/blogs/design-api-heading.png" style="float: left; height: 100px; padding: 0 10px 10px 0; border: 0 none;">
 
 ```html
-
 <h1>Heading</h1>
-<button class="”s-btn”">Button</button>
-
+<button class="s-btn">Button</button>
 ```
 
 I don't have to think about the code behind the button or the heading. I just know that the desired outcome is going to be correct.

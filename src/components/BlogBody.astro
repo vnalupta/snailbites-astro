@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
 import * as styles from "@/components/blogbody.css";
+import { prose } from "@/components/prose.css";
 import BlogFeed from "@/components/BlogFeed.astro";
 
 interface Props {
@@ -15,7 +16,7 @@ const { Content } = await render(post);
   <section class={styles.post}>
     <h1>{post.data.title}</h1>
 
-    <div>
+    <div class={prose}>
       <Content />
     </div>
   </section>

@@ -52,6 +52,16 @@ Front matter is checked when the site builds (see `src/content.config.ts`), so a
 
 Prettier leaves `src/content/blog/` alone, so posts stay exactly as written.
 
+Posts are set for reading (`src/components/prose.css.ts`): 18px regular-weight text, about 70 characters a line, 1.7 line height. Plain Markdown gets the house styles:
+
+| Write                 | You get                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| `> A quote`           | A dark card with a plum circle and a neon-to-teal panel stacked behind it, like the art in the bio |
+| ` ```html ` … ` ``` ` | A dark code panel in a monospace font that scrolls sideways instead of widening the page           |
+| `` `buttons.scss` ``  | An inline technical term (file names, class names, commands) in monospace on a faint dark chip     |
+
+To use them outside Markdown, import `quote`, `codeBlock` or `term` from `prose.css.ts`, or put `prose` on an element to style everything inside it. A quote's stacked layers need the element around it to have `isolation: isolate` (`prose` has it).
+
 ### A page
 
 Create `src/pages/<name>.md`:
