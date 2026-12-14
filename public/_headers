@@ -1,0 +1,15 @@
+# Cloudflare applies these to the built files; it never serves this file.
+# https://developers.cloudflare.com/workers/static-assets/headers/
+#
+# Pages can be indexed. Everything else the pages load (images, fonts,
+# styles, scripts) and the talk PDF are kept out of search results and
+# marked as not for AI use. robots.txt asks crawlers not to fetch the
+# images and PDF at all.
+/assets/*
+  X-Robots-Tag: noindex, nofollow, noarchive, noimageindex, noai, noimageai
+
+/_astro/*
+  X-Robots-Tag: noindex, nofollow, noarchive, noimageindex, noai, noimageai
+
+/*.pdf
+  X-Robots-Tag: noindex, nofollow, noarchive, noai

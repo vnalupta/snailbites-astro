@@ -98,3 +98,11 @@ test("the section ends clear of the footer's moon", async ({ page }) => {
   });
   expect(gap, "space between the caption and the moon").toBeGreaterThanOrEqual(24);
 });
+
+test("the bio's button leads to the journey", async ({ page }) => {
+  const button = page.locator("[data-bio-profile] > a").last();
+  await expect(button).toHaveText("Read about me");
+  await expect(button).toHaveAttribute("href", "/journey");
+  await button.scrollIntoViewIfNeeded();
+  await expect(button).toBeVisible();
+});
