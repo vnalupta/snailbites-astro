@@ -50,7 +50,6 @@ export const sky = style({
 
 export const title = style({
   margin: 0,
-  maxWidth: "15ch",
 });
 
 globalStyle(`${title} em`, {

@@ -2,18 +2,34 @@ import { expect, test } from "@playwright/test";
 
 const ANNOUNCEMENT = "https://www.facebook.com/reel/1360018879259716";
 
+/**
+ * How far a slide's link sits below its picture, in px. Both are measured
+ * in the same frame: the slides snap into place after a scroll, so two
+ * separate measurements can catch the page at different points.
+ */
+function gapBelowPicture(link: import("@playwright/test").Locator) {
+  return link.evaluate((a) => {
+    const slide = a.closest("[data-journey-slide]")!;
+    const pictures = slide.querySelectorAll("img");
+    const picture = pictures[pictures.length - 1].getBoundingClientRect();
+    return a.getBoundingClientRect().top - picture.bottom;
+  });
+}
+
 test.describe("the journey", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/journey");
   });
 
-  test("the last slide links to PayPal's announcement, under its picture", async ({ page }) => {
+  test("the last slide links to the PDS in the new PayPal app, under its picture", async ({
+    page,
+  }) => {
     const slide = page.locator("[data-journey-slide]").last();
     await expect(slide).toHaveAttribute("data-title", "The PayPal Design Systems Team");
 
     const link = slide.locator(`a[href="${ANNOUNCEMENT}"]`);
     await expect(link).toHaveCount(1);
-    await expect(link).toHaveText(/announcement/i);
+    await expect(link).toHaveText(/See the PDS on the New PayPal App/);
 
     await link.scrollIntoViewIfNeeded();
     await expect(link).toBeInViewport();
@@ -32,12 +48,9 @@ test.describe("the journey", () => {
     );
     expect(covered, "lines of the link that something covers").toEqual([]);
     // The arrow stays with the last word rather than wrapping on its own.
-    await expect(link).toHaveText(/announcement\u00a0→/);
-    const box = (await link.boundingBox())!;
-
+    await expect(link).toHaveText(/App\u00a0→/);
     // The picture comes first and the link sits below it, as on the other slides.
-    const picture = (await slide.locator("img").last().boundingBox())!;
-    expect(box.y).toBeGreaterThanOrEqual(picture.y + picture.height);
+    expect(await gapBelowPicture(link)).toBeGreaterThanOrEqual(0);
   });
 
   test("each slide is dated by season, in order", async ({ page }) => {
@@ -61,6 +74,14 @@ test.describe("the journey", () => {
     await expect(title).toHaveText(/^\s*The twists and turns of[\s\u00a0]a\s+design engineer\s*$/);
     // The line break puts "design engineer" on a line of its own.
     await expect(title.locator("br")).toHaveCount(1);
+    // Where the screen is wide enough, the first line is whole: nothing caps
+    // the title's width. (A phone is too narrow for it at this size.)
+    const firstLine = await title.evaluate((h1) => {
+      const range = document.createRange();
+      range.selectNodeContents(h1.firstChild!);
+      return range.getClientRects().length;
+    });
+    if (page.viewportSize()!.width >= 768) expect(firstLine, "first line unbroken").toBe(1);
     // No word ends up alone on a line of the title.
     const lonely = await title.evaluate((h1) => {
       const range = document.createRange();
@@ -87,8 +108,43 @@ test.describe("the journey", () => {
     await expect(link).toHaveText(/^\s*Learn more about Backstage\u00a0→\s*$/);
     // Below the Backstage picture, like the other slides' links.
     await link.scrollIntoViewIfNeeded();
-    const picture = (await spotify.locator("img").last().boundingBox())!;
-    expect((await link.boundingBox())!.y).toBeGreaterThanOrEqual(picture.y + picture.height);
+    expect(await gapBelowPicture(link)).toBeGreaterThanOrEqual(0);
+  });
+
+  test("each slide's closing link says where it goes", async ({ page }) => {
+    const expected: Record<string, [text: string, href: string]> = {
+      "Early Days": ["See My Early Work", "/#work"],
+      "CSS Architecture": ["Read About Design APIs", "/blog/design-apis"],
+      "The Design Language System": ["Read about The Cookbook", "/blog/design-language-system"],
+      "Spotify Infrastructure": ["Learn more about Backstage", "https://backstage.spotify.com/"],
+      "The PayPal Design Systems Team": ["See the PDS on the New PayPal App", ANNOUNCEMENT],
+    };
+    const slides = page.locator("[data-journey-slide]");
+    expect(await slides.count()).toBe(Object.keys(expected).length);
+    for (const [title, [text, href]] of Object.entries(expected)) {
+      const link = page.locator(
+        `[data-journey-slide][data-title="${title}"] [data-journey-copy] > p:last-child > a`,
+      );
+      await expect(link, title).toHaveAttribute("href", href);
+      // Every closing link ends with an arrow that stays with its last word.
+      await expect(link, title).toHaveText(`${text}\u00a0→`);
+    }
+    // The Cookbook is a name, so it's set in italics.
+    await expect(page.locator('[data-title="The Design Language System"] a em')).toHaveText(
+      "The Cookbook",
+    );
+  });
+
+  test("the copy links 960 grid and names the PDS", async ({ page }) => {
+    const early = page.locator('[data-title="Early Days"]');
+    await expect(early.locator('a[href="https://960.gs/"]')).toHaveText("960 grid");
+    // No stray space between the link and the full stop after it.
+    await expect(early.locator("p", { hasText: "Photoshop" })).toContainText(
+      "960 grid. I was an early adopter",
+    );
+    await expect(page.locator('[data-title="The PayPal Design Systems Team"]')).toContainText(
+      "PayPal Design System (PDS) team",
+    );
   });
 
   test("slide links that leave the site open in a new tab", async ({ page }) => {
@@ -102,7 +158,7 @@ test.describe("the journey", () => {
         })),
     );
     expect(external.map((link) => link.href)).toEqual(
-      expect.arrayContaining([ANNOUNCEMENT, "https://backstage.spotify.com/"]),
+      expect.arrayContaining([ANNOUNCEMENT, "https://backstage.spotify.com/", "https://960.gs/"]),
     );
     for (const link of external) {
       expect(link.target, `${link.href} opens in a new tab`).toBe("_blank");
