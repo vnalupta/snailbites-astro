@@ -163,6 +163,30 @@ for (const url of POSTS) {
       }
     });
 
+    test("pictures describe themselves; logos beside headings are decorative", async ({ page }) => {
+      const pictures = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLImageElement>("[data-prose] img")].map((img) => ({
+          src: img.getAttribute("src"),
+          // Logos floated beside a heading that already names them.
+          icon: (img.getAttribute("style") ?? "").includes("float"),
+          alt: img.getAttribute("alt"),
+        })),
+      );
+      const described = pictures.filter((picture) => !picture.icon);
+      for (const picture of described) {
+        expect(picture.alt?.trim(), `${picture.src} has alt text`).toBeTruthy();
+      }
+      // Two pictures with the same description usually means one was copied
+      // and never updated.
+      const alts = described.map((picture) => picture.alt);
+      expect(alts.length, "each picture's alt text is its own").toBe(new Set(alts).size);
+      for (const logo of pictures.filter((picture) => picture.icon)) {
+        // alt="" tells screen readers to skip it; no alt at all reads out the
+        // file name.
+        expect(logo.alt, `${logo.src} is marked decorative (alt="")`).toBe("");
+      }
+    });
+
     test("pictures are lifted; logos beside headings stay plain", async ({ page }) => {
       await page.evaluate(async () => {
         // Make sure lazy pictures have loaded before checking them.
