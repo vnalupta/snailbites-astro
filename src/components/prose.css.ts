@@ -21,7 +21,7 @@ import { COLOR } from "@/globals/tokens";
 const MONO = `ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`;
 
 export const prose = style({
-  maxWidth: "36em",
+  maxWidth: "40em",
   fontSize: "1.125rem",
   lineHeight: 1.7,
 
@@ -248,6 +248,9 @@ globalStyle(`${prose} :not(pre) > code`, termRule);
 const PICTURE = `${prose} img:not([style*="float"])`;
 
 globalStyle(PICTURE, {
+  // Padding set on a picture (e.g. a white mat, style="padding: …") stays
+  // inside its width, so it never sticks out of the column.
+  boxSizing: "border-box",
   maxWidth: "100%",
   height: "auto",
   border: 0,
