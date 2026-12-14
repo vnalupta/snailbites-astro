@@ -17,13 +17,23 @@ test.describe("the journey", () => {
 
     await link.scrollIntoViewIfNeeded();
     await expect(link).toBeInViewport();
-    // On top of everything else at its middle, so it can be clicked.
-    const box = (await link.boundingBox())!;
-    const onTop = await page.evaluate(
-      ({ x, y, href }) => document.elementFromPoint(x, y)?.closest("a")?.href === href,
-      { x: box.x + box.width / 2, y: box.y + box.height / 2, href: ANNOUNCEMENT },
+    // Nothing covers it, so it can be clicked. Checked at the middle of each
+    // line: on a narrow phone the link can wrap, and the middle of its whole
+    // box then falls between the lines.
+    const covered = await link.evaluate((a: HTMLAnchorElement) =>
+      [...a.getClientRects()]
+        .filter(
+          (line) =>
+            document
+              .elementFromPoint(line.x + line.width / 2, line.y + line.height / 2)
+              ?.closest("a") !== a,
+        )
+        .map((line) => `${Math.round(line.x)},${Math.round(line.y)}`),
     );
-    expect(onTop, "nothing covers the link").toBe(true);
+    expect(covered, "lines of the link that something covers").toEqual([]);
+    // The arrow stays with the last word rather than wrapping on its own.
+    await expect(link).toHaveText(/announcement\u00a0→/);
+    const box = (await link.boundingBox())!;
 
     // The picture comes first and the link sits below it, as on the other slides.
     const picture = (await slide.locator("img").last().boundingBox())!;
