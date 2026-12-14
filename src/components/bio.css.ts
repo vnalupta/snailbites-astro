@@ -34,6 +34,7 @@ export const profileHeading = style({
   marginBottom: "10px",
 });
 
+/** The last paragraph, which leaves room above the button. */
 export const profileClosing = style({
   marginBottom: "30px",
 });

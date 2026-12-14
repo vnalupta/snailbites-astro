@@ -1,0 +1,18 @@
+# snailbit.es: the pages are for everyone, search engines and AI agents
+# included. The files behind them (images, the talk PDF) are not for
+# indexing or training. Styles, scripts and fonts stay readable so search
+# engines can see the pages as people do; _headers keeps them out of results.
+User-agent: *
+Allow: /
+Allow: /crown.png
+Disallow: /assets/
+Disallow: /*.pdf$
+Disallow: /*.png$
+Disallow: /*.jpg$
+Disallow: /*.jpeg$
+Disallow: /*.gif$
+Disallow: /*.webp$
+Disallow: /*.avif$
+Disallow: /*.svg$
+
+Sitemap: https://snailbit.es/sitemap-index.xml

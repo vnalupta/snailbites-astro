@@ -4,9 +4,12 @@ import { getSortedPosts } from "@/utils/posts";
 
 interface Props {
   showHeading: boolean;
+  /** Open each post in a new tab (the footer's links all do). */
+  newTab?: boolean;
 }
 
-const { showHeading } = Astro.props;
+const { showHeading, newTab = false } = Astro.props;
+const opens = newTab ? { target: "_blank", rel: "noopener noreferrer" } : {};
 const posts = await getSortedPosts();
 ---
 
@@ -14,7 +17,9 @@ const posts = await getSortedPosts();
 <ul class={styles.links}>
   {posts.map((post) => (
     <li>
-      <a href={`/blog/${post.id}`}>{post.data.title}</a>
+      <a href={`/blog/${post.id}`} {...opens}>
+        {post.data.title}
+      </a>
     </li>
   ))}
 </ul>

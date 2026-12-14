@@ -165,3 +165,33 @@ test.describe("the homepage's rising moon", () => {
     }
   });
 });
+
+test("every link in the footer opens in a new tab", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "links are the same at every size");
+  for (const url of [...PAGES, "/blog", "/about"]) {
+    await page.goto(url);
+    const links = await page.$$eval("footer a", (as) =>
+      as.map((a) => ({
+        href: a.getAttribute("href"),
+        target: a.getAttribute("target"),
+        rel: (a.getAttribute("rel") ?? "").split(/\s+/),
+      })),
+    );
+    expect(links.length, `${url} has footer links`).toBeGreaterThan(5);
+    for (const link of links) {
+      expect(link.target, `${url}: ${link.href} opens in a new tab`).toBe("_blank");
+      // The new tab can't reach back into this one.
+      expect(link.rel, `${url}: ${link.href} rel`).toEqual(
+        expect.arrayContaining(["noopener", "noreferrer"]),
+      );
+    }
+  }
+});
+
+test("a post's own Read more list opens posts in the same tab", async ({ page }) => {
+  await page.goto("/blog/design-language-system");
+  const sideLinks = page.locator("a[href^='/blog/']:not(footer a)");
+  expect(await sideLinks.count()).toBeGreaterThan(3);
+  for (const target of await sideLinks.evaluateAll((as) => as.map((a) => a.getAttribute("target"))))
+    expect(target).toBeNull();
+});
