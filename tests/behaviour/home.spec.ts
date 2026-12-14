@@ -101,8 +101,15 @@ test("the section ends clear of the footer's moon", async ({ page }) => {
 
 test("the bio's button leads to the journey", async ({ page }) => {
   const button = page.locator("[data-bio-profile] > a").last();
-  await expect(button).toHaveText("Read about me");
+  await expect(button).toHaveText("About Me");
   await expect(button).toHaveAttribute("href", "/journey");
   await button.scrollIntoViewIfNeeded();
   await expect(button).toBeVisible();
+  // The bio ends on the talks paragraph, with room before the button.
+  const last = page.locator("[data-bio-profile] > p").last();
+  await expect(last).toContainText("fun talks");
+  const gap = await button.evaluate(
+    (a) => a.getBoundingClientRect().top - a.previousElementSibling!.getBoundingClientRect().bottom,
+  );
+  expect(gap).toBeGreaterThanOrEqual(30);
 });
