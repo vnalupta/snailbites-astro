@@ -40,6 +40,22 @@ test.describe("the journey", () => {
     expect(box.y).toBeGreaterThanOrEqual(picture.y + picture.height);
   });
 
+  test("each slide is dated by season, in order", async ({ page }) => {
+    // Seasons start with the month a role or project started: Dec–Feb is
+    // winter (Dec 2007 is Winter 2007), Mar–May spring, and so on.
+    const SEASONS = ["Winter", "Spring", "Summer", "Fall"];
+    const kickers = await page
+      .locator("[data-journey-slide] [data-journey-copy] > p:first-child")
+      .allTextContents();
+    expect(kickers.length).toBeGreaterThan(3);
+    const when = kickers.map((kicker) => {
+      const match = /^(Winter|Spring|Summer|Fall) (\d{4})$/.exec(kicker.trim());
+      expect(match, `"${kicker}" reads like "Spring 2015"`).not.toBeNull();
+      return Number(match![2]) * 4 + SEASONS.indexOf(match![1]);
+    });
+    expect(when, "slides run oldest to newest").toEqual([...when].sort((a, b) => a - b));
+  });
+
   test("slide links that leave the site open in a new tab", async ({ page }) => {
     const external = await page.$$eval("[data-journey-slide] a[href^='http']", (links) =>
       links
